@@ -18,10 +18,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#000412",
-          color: "#E8EEF2",
+          backgroundColor: "#070B10",
+          color: "#F1F5F9",
           padding: "64px 72px",
-          borderTop: "6px solid #2BF08A",
+          borderTop: "6px solid #10B981",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
@@ -38,13 +38,14 @@ export default function OpenGraphImage() {
                 width: "56px",
                 height: "56px",
                 borderRadius: "8px",
-                border: "2px solid rgba(232, 238, 242, 0.25)",
+                border: "1px solid rgba(255, 255, 255, 0.14)",
+                backgroundColor: "#0F172A",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "24px",
                 fontWeight: 700,
-                color: "#2BF08A",
+                color: "#34D399",
               }}
             >
               FK
@@ -53,7 +54,7 @@ export default function OpenGraphImage() {
               <span style={{ fontSize: "26px", fontWeight: 700, color: "#FFFFFF" }}>
                 {PORTFOLIO_DATA.developer.name}
               </span>
-              <span style={{ fontSize: "18px", color: "#8A99A8" }}>
+              <span style={{ fontSize: "18px", color: "#94A3B8" }}>
                 {PORTFOLIO_DATA.developer.role}
               </span>
             </div>
@@ -66,10 +67,10 @@ export default function OpenGraphImage() {
               gap: "10px",
               padding: "10px 18px",
               borderRadius: "6px",
-              border: "1px solid rgba(43, 240, 138, 0.4)",
-              backgroundColor: "rgba(43, 240, 138, 0.08)",
+              border: "1px solid rgba(52, 211, 153, 0.35)",
+              backgroundColor: "#0F172A",
               fontSize: "18px",
-              color: "#2BF08A",
+              color: "#34D399",
             }}
           >
             Available for projects & roles
@@ -88,7 +89,7 @@ export default function OpenGraphImage() {
           >
             Fast, reliable web applications built for real-world impact.
           </div>
-          <div style={{ fontSize: "24px", color: "#8A99A8", lineHeight: 1.4 }}>
+          <div style={{ fontSize: "24px", color: "#94A3B8", lineHeight: 1.4 }}>
             Next.js · React · TypeScript · Tailwind CSS · PostgreSQL
           </div>
         </div>
@@ -98,14 +99,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(232, 238, 242, 0.16)",
+            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
             paddingTop: "24px",
             fontSize: "20px",
-            color: "#8A99A8",
+            color: "#94A3B8",
           }}
         >
           <span>{PORTFOLIO_DATA.developer.location}</span>
-          <span style={{ color: "#2BF08A" }}>{PORTFOLIO_DATA.developer.email}</span>
+          <span style={{ color: "#34D399" }}>{PORTFOLIO_DATA.developer.email}</span>
         </div>
       </div>
     ),

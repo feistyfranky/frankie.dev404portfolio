@@ -61,21 +61,21 @@ export default function Modal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-[60] bg-[#000412]/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[60] bg-canvas/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className={`relative ${maxWidthClass} w-full max-h-[90dvh] flex flex-col bg-[#000412] border border-[#E8EEF2]/20 rounded-[6px] p-3.5 sm:p-5 shadow-2xl overflow-hidden`}
+        className={`relative ${maxWidthClass} w-full max-h-[90dvh] flex flex-col bg-surface border border-line-strong rounded-[6px] p-3.5 sm:p-5 shadow-2xl overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 border-b border-[#E8EEF2]/15 mb-3 shrink-0">
-          <span className="text-xs font-mono text-accent uppercase tracking-wider truncate">
+        <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 border-b border-line mb-3 shrink-0">
+          <span className="text-xs font-mono text-accent-bright uppercase tracking-wider truncate">
             {headerLabel || title}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-[#8A99A8] hover:text-white rounded-[4px] hover:bg-[#E8EEF2]/10 active:bg-[#E8EEF2]/15 transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-ink-muted hover:text-white rounded-[4px] hover:bg-white/[0.08] active:bg-white/[0.12] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -87,7 +87,7 @@ export default function Modal({
         </div>
 
         {footer && (
-          <div className="mt-3 pt-3 border-t border-[#E8EEF2]/15 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="mt-3 pt-3 border-t border-line flex flex-wrap items-center justify-between gap-2 shrink-0">
             {footer}
           </div>
         )}

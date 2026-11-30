@@ -43,17 +43,17 @@ export default function ProjectsSection() {
     activeCategory === "all" && filteredProjects.length === 3;
 
   return (
-    <section id="projects" className="py-14 sm:py-20 md:py-24 border-t border-[#E8EEF2]/15 bg-[#000412] relative">
+    <section id="projects" className="py-14 sm:py-20 md:py-24 border-t border-line bg-canvas relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
+          <span className="text-xs font-semibold text-accent-bright uppercase tracking-wider block mb-2 font-mono">
             Portfolio
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
             Featured Projects
           </h2>
-          <p className="text-sm sm:text-base text-[#E8EEF2] mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-ink/90 mt-3 leading-relaxed">
             Real-world applications built for usability, performance, and business growth.
           </p>
         </div>
@@ -75,14 +75,14 @@ export default function ProjectsSection() {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`min-h-[40px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 rounded-[4px] text-xs border transition-colors cursor-pointer inline-flex items-center gap-2 ${
                     isSelected
-                      ? "bg-accent text-[#000412] border-accent font-semibold"
-                      : "bg-[#000412] text-[#8A99A8] border-[#E8EEF2]/15 hover:border-accent hover:text-[#E8EEF2]"
+                      ? "bg-accent text-canvas border-accent font-semibold"
+                      : "bg-surface text-ink-muted border-line hover:border-line-strong hover:text-ink"
                   }`}
                 >
                   <span>{cat.label}</span>
                   <span
                     className={`text-[11px] ${
-                      isSelected ? "text-[#000412]/80" : "text-[#8A99A8]/70"
+                      isSelected ? "text-canvas/80" : "text-ink-muted/75"
                     }`}
                   >
                     {cat.count}
@@ -98,7 +98,7 @@ export default function ProjectsSection() {
           {filteredProjects.map((project, idx) => {
             const isFeatured = useFeaturedHeroCard && idx === 0;
             const logoBackdrop =
-              project.logoBg === "light" ? "bg-white" : "bg-[#000412]";
+              project.logoBg === "light" ? "bg-white" : "bg-surface-nested";
 
             return (
               <motion.article
@@ -107,7 +107,7 @@ export default function ProjectsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.35, delay: (idx % 2) * 0.06 }}
-                className={`rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] hover:border-accent p-4 sm:p-6 lg:p-7 flex flex-col justify-between transition-all group ${
+                className={`rounded-[4px] border border-line bg-surface hover:border-line-strong p-4 sm:p-6 lg:p-7 flex flex-col justify-between transition-colors group ${
                   isFeatured ? "md:col-span-2 md:grid md:grid-cols-12 md:gap-7 md:items-center" : ""
                 }`}
               >
@@ -116,20 +116,20 @@ export default function ProjectsSection() {
                   <div className={isFeatured ? "md:col-span-6" : ""}>
                     {/* Header Badges (Mobile + Standard Cards) */}
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4 font-mono md:hidden">
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-[#000412] text-[#E8EEF2] border border-[#E8EEF2]/20">
+                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                         {project.categoryLabel}
                       </span>
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent border border-accent/30">
+                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent-bright border border-accent/30">
                         {project.badge}
                       </span>
                     </div>
 
                     {!isFeatured && (
                       <div className="hidden md:flex flex-wrap items-center justify-between gap-2 mb-4 font-mono">
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-[#000412] text-[#E8EEF2] border border-[#E8EEF2]/20">
+                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                           {project.categoryLabel}
                         </span>
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent border border-accent/30">
+                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent-bright border border-accent/30">
                           {project.badge}
                         </span>
                       </div>
@@ -143,7 +143,7 @@ export default function ProjectsSection() {
                         isFeatured
                           ? "aspect-[16/10] md:aspect-[16/11]"
                           : "aspect-[16/10] md:h-48 md:aspect-auto"
-                      } mb-4 ${isFeatured ? "md:mb-0" : ""} rounded-[4px] overflow-hidden border border-[#E8EEF2]/10 bg-[#000412] cursor-pointer text-left focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent`}
+                      } mb-4 ${isFeatured ? "md:mb-0" : ""} rounded-[4px] overflow-hidden border border-line bg-surface-nested cursor-pointer text-left focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent`}
                     >
                       <Image
                         src={project.image}
@@ -154,7 +154,7 @@ export default function ProjectsSection() {
                             ? "(max-width: 767px) calc(100vw - 4rem), 480px"
                             : "(max-width: 767px) calc(100vw - 4rem), 450px"
                         }
-                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-95 group-hover:opacity-100"
                       />
                     </button>
                   </div>
@@ -165,10 +165,10 @@ export default function ProjectsSection() {
                   <div>
                     {isFeatured && (
                       <div className="hidden md:flex flex-wrap items-center justify-between gap-2 mb-4 font-mono">
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-[#000412] text-[#E8EEF2] border border-[#E8EEF2]/20">
+                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                           {project.categoryLabel}
                         </span>
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent border border-accent/30">
+                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent-bright border border-accent/30">
                           {project.badge}
                         </span>
                       </div>
@@ -178,7 +178,7 @@ export default function ProjectsSection() {
                     <div className="flex items-center gap-3 mb-2.5">
                       {project.logo && (
                         <div
-                          className={`w-9 h-9 rounded-[4px] border border-[#E8EEF2]/15 ${logoBackdrop} p-1 flex items-center justify-center shrink-0 overflow-hidden`}
+                          className={`w-9 h-9 rounded-[4px] border border-line ${logoBackdrop} p-1 flex items-center justify-center shrink-0 overflow-hidden`}
                         >
                           <Image
                             src={project.logo}
@@ -190,23 +190,23 @@ export default function ProjectsSection() {
                         </div>
                       )}
                       <div className="min-w-0">
-                        <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-accent transition-colors leading-snug">
+                        <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-accent-bright transition-colors leading-snug">
                           {project.title}
                         </h3>
                       </div>
                     </div>
 
-                    <p className="text-[13px] sm:text-sm text-[#E8EEF2] leading-relaxed mb-4">
+                    <p className="text-[13px] sm:text-sm text-ink/90 leading-relaxed mb-4">
                       {project.description}
                     </p>
 
                     {/* Business Impact Box */}
-                    <div className="p-3.5 rounded-[4px] bg-[#000412] border border-[#E8EEF2]/15 mb-4">
-                      <div className="text-xs font-semibold text-accent flex items-center gap-1.5 mb-1 font-mono">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
+                    <div className="p-3.5 rounded-[4px] bg-surface-nested border border-line mb-4">
+                      <div className="text-xs font-semibold text-accent-bright flex items-center gap-1.5 mb-1 font-mono">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-accent-bright shrink-0" />
                         <span>Real-World Impact</span>
                       </div>
-                      <p className="text-[13px] sm:text-xs text-[#E8EEF2] leading-relaxed">
+                      <p className="text-[13px] sm:text-xs text-ink/90 leading-relaxed">
                         {project.impact}
                       </p>
                     </div>
@@ -214,17 +214,17 @@ export default function ProjectsSection() {
 
                   {/* Footer: Tags + Action Links */}
                   <div>
-                    <div className="flex flex-wrap gap-1.5 mb-4 pt-3 border-t border-[#E8EEF2]/15">
+                    <div className="flex flex-wrap gap-1.5 mb-4 pt-3 border-t border-line">
                       {project.tags.slice(0, 4).map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="text-xs px-2.5 py-0.5 rounded-[4px] bg-[#000412] text-[#8A99A8] border border-[#E8EEF2]/15 font-mono"
+                          className="text-xs px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink-muted border border-line font-mono"
                         >
                           {tag}
                         </span>
                       ))}
                       {project.tags.length > 4 && (
-                        <span className="text-xs px-2 py-0.5 rounded-[4px] bg-[#000412] text-[#8A99A8]/80 border border-[#E8EEF2]/10 font-mono">
+                        <span className="text-xs px-2 py-0.5 rounded-[4px] bg-surface-nested text-ink-muted/80 border border-line font-mono">
                           +{project.tags.length - 4}
                         </span>
                       )}
@@ -236,20 +236,20 @@ export default function ProjectsSection() {
                           href={project.links.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-2.5 sm:py-2 rounded-[4px] text-xs font-semibold text-[#000412] bg-accent hover:opacity-90 active:opacity-80 transition-opacity whitespace-nowrap"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-2.5 sm:py-2 rounded-[4px] text-xs font-semibold text-canvas bg-accent hover:bg-accent-bright active:opacity-90 transition-colors whitespace-nowrap"
                         >
                           <span>Live Preview</span>
-                          <ExternalLink className="w-3.5 h-3.5 text-[#000412]" />
+                          <ExternalLink className="w-3.5 h-3.5 text-canvas" />
                         </a>
                       )}
 
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-mono font-medium text-[#E8EEF2] hover:text-white bg-[#000412] hover:border-accent active:border-accent border border-[#E8EEF2]/20 transition-colors whitespace-nowrap cursor-pointer"
+                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-mono font-medium text-ink hover:text-white bg-surface-nested hover:border-line-strong active:border-accent border border-line-strong transition-colors whitespace-nowrap cursor-pointer"
                       >
                         <span>Case Study</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-accent" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-accent-bright" />
                       </button>
 
                       {project.links.github && (
@@ -257,7 +257,7 @@ export default function ProjectsSection() {
                           href={project.links.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-medium text-[#E8EEF2] hover:text-white bg-[#000412] hover:border-accent active:border-accent border border-[#E8EEF2]/20 transition-colors whitespace-nowrap"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-medium text-ink hover:text-white bg-surface-nested hover:border-line-strong active:border-accent border border-line-strong transition-colors whitespace-nowrap"
                         >
                           <GithubIcon className="w-3.5 h-3.5" />
                           <span>Source Code</span>
@@ -284,7 +284,7 @@ export default function ProjectsSection() {
           footer={
             selectedProject && (
               <>
-                <span className="text-xs font-mono text-[#8A99A8]">
+                <span className="text-xs font-mono text-ink-muted">
                   {selectedProject.tagline}
                 </span>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -293,7 +293,7 @@ export default function ProjectsSection() {
                       href={selectedProject.links.demo}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-[4px] text-xs font-semibold text-[#000412] bg-accent hover:opacity-90 transition-opacity"
+                      className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-[4px] text-xs font-semibold text-canvas bg-accent hover:bg-accent-bright transition-colors"
                     >
                       <span>Visit Live Site</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -307,7 +307,7 @@ export default function ProjectsSection() {
           {selectedProject && (
             <div className="space-y-4">
               {selectedProject.image && (
-                <div className="relative w-full aspect-[16/9] rounded-[4px] overflow-hidden border border-[#E8EEF2]/15 bg-[#000412]">
+                <div className="relative w-full aspect-[16/9] rounded-[4px] overflow-hidden border border-line bg-surface-nested">
                   <Image
                     src={selectedProject.image}
                     alt={selectedProject.title}
@@ -322,8 +322,8 @@ export default function ProjectsSection() {
               <div className="flex items-center gap-3">
                 {selectedProject.logo && (
                   <div
-                    className={`w-10 h-10 rounded-[4px] border border-[#E8EEF2]/15 ${
-                      selectedProject.logoBg === "light" ? "bg-white" : "bg-[#000412]"
+                    className={`w-10 h-10 rounded-[4px] border border-line ${
+                      selectedProject.logoBg === "light" ? "bg-white" : "bg-surface-nested"
                     } p-1 flex items-center justify-center shrink-0 overflow-hidden`}
                   >
                     <Image
@@ -340,28 +340,28 @@ export default function ProjectsSection() {
                 </h3>
               </div>
 
-              <p className="text-sm text-[#E8EEF2] leading-relaxed">
+              <p className="text-sm text-ink leading-relaxed">
                 {selectedProject.description}
               </p>
 
-              <div className="p-3.5 rounded-[4px] bg-[#000412] border border-[#E8EEF2]/15">
-                <div className="text-xs font-semibold text-accent flex items-center gap-1.5 mb-1 font-mono">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
+              <div className="p-3.5 rounded-[4px] bg-surface-nested border border-line">
+                <div className="text-xs font-semibold text-accent-bright flex items-center gap-1.5 mb-1 font-mono">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-bright shrink-0" />
                   <span>Real-World Impact</span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#E8EEF2] leading-relaxed">
+                <p className="text-xs sm:text-sm text-ink leading-relaxed">
                   {selectedProject.impact}
                 </p>
               </div>
 
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-[#8A99A8] mb-2">
+                <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-2">
                   Key Capabilities & Architecture
                 </h4>
                 <div className="space-y-2">
                   {selectedProject.features.map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#E8EEF2]">
-                      <span className="w-1.5 h-1.5 bg-accent mt-2 flex-shrink-0" />
+                    <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-ink">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
                       <span className="leading-relaxed">{feat}</span>
                     </div>
                   ))}
@@ -372,7 +372,7 @@ export default function ProjectsSection() {
                 {selectedProject.tags.map((tag, tIdx) => (
                   <span
                     key={tIdx}
-                    className="text-xs px-2.5 py-0.5 rounded-[4px] bg-[#000412] text-[#8A99A8] border border-[#E8EEF2]/15 font-mono"
+                    className="text-xs px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink-muted border border-line font-mono"
                   >
                     {tag}
                   </span>

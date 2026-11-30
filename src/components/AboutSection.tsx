@@ -23,25 +23,25 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="py-14 sm:py-20 md:py-24 border-t border-[#E8EEF2]/15 bg-[#000412] relative">
+    <section id="about" className="py-14 sm:py-20 md:py-24 border-t border-line bg-canvas relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
+          <span className="text-xs font-semibold text-accent-bright uppercase tracking-wider block mb-2 font-mono">
             About Me
           </span>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
             A developer who cares about your business
           </h2>
-          <p className="text-sm sm:text-base text-[#E8EEF2] mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-ink/90 mt-3 leading-relaxed">
             I don&apos;t just write code — I build software that helps companies save time,
             attract customers, and operate more smoothly.
           </p>
         </div>
 
         {/* Narrative Box */}
-        <div className="p-5 sm:p-8 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] mb-6 sm:mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 text-sm text-[#E8EEF2] leading-relaxed">
+        <div className="p-5 sm:p-8 rounded-[4px] border border-line bg-surface mb-6 sm:mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 text-sm text-ink leading-relaxed">
             <p>
               {PORTFOLIO_DATA.developer.aboutParagraphs[0]}
             </p>
@@ -56,15 +56,15 @@ export default function AboutSection() {
           {PORTFOLIO_DATA.developer.highlights.map((stat) => (
             <div
               key={stat.label}
-              className="p-4 sm:p-5 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412]"
+              className="p-4 sm:p-5 rounded-[4px] border border-line bg-surface"
             >
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#8A99A8] block mb-1">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-ink-muted block mb-1">
                 {stat.label}
               </span>
-              <span className="text-xl sm:text-2xl font-bold text-accent font-mono block">
+              <span className="text-xl sm:text-2xl font-bold text-accent-bright font-mono block">
                 {stat.value}
               </span>
-              <span className="text-xs text-[#8A99A8] block mt-1 leading-snug">
+              <span className="text-xs text-ink-muted block mt-1 leading-snug">
                 {stat.detail}
               </span>
             </div>
@@ -78,16 +78,16 @@ export default function AboutSection() {
             return (
               <div
                 key={idx}
-                className="p-5 sm:p-6 rounded-[4px] bg-[#000412] border border-[#E8EEF2]/15 hover:border-accent transition-all flex flex-col justify-between"
+                className="p-5 sm:p-6 rounded-[4px] bg-surface border border-line hover:border-line-strong transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-[4px] bg-[#000412] border border-[#E8EEF2]/20 flex items-center justify-center text-accent mb-4">
+                  <div className="w-10 h-10 rounded-[4px] bg-surface-nested border border-line flex items-center justify-center text-accent-bright mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="text-base font-semibold text-white mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-[13px] sm:text-sm text-[#8A99A8] leading-relaxed">
+                  <p className="text-[13px] sm:text-sm text-ink-muted leading-relaxed">
                     {item.description}
                   </p>
                 </div>
