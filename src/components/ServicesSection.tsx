@@ -7,14 +7,14 @@ export default function ServicesSection() {
   const serviceIcons = [Layout, Server, Rocket];
 
   return (
-    <section id="services" className="py-20 sm:py-24 border-t border-[#E8EEF2]/15 bg-[#000412] relative">
+    <section id="services" className="py-14 sm:py-20 md:py-24 border-t border-[#E8EEF2]/15 bg-[#000412] relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
             What I Do
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
             Services & Expertise
           </h2>
           <p className="text-sm sm:text-base text-[#E8EEF2] mt-3 leading-relaxed">
@@ -23,25 +23,25 @@ export default function ServicesSection() {
         </div>
 
         {/* Services Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {PORTFOLIO_DATA.developer.services.map((service, idx) => {
             const Icon = serviceIcons[idx] || Layout;
 
             return (
               <div
                 key={idx}
-                className="p-6 sm:p-7 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] hover:border-accent transition-all flex flex-col justify-between"
+                className="p-5 sm:p-7 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] hover:border-accent transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-[4px] bg-[#000412] border border-[#E8EEF2]/20 flex items-center justify-center text-accent mb-5">
+                  <div className="w-10 h-10 rounded-[4px] bg-[#000412] border border-[#E8EEF2]/20 flex items-center justify-center text-accent mb-4 sm:mb-5">
                     <Icon className="w-5 h-5" />
                   </div>
 
-                  <h3 className="text-lg font-semibold text-white mb-2.5">
+                  <h3 className="text-lg font-semibold text-white mb-2 sm:mb-2.5">
                     {service.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-[#8A99A8] leading-relaxed mb-6">
+                  <p className="text-[13px] sm:text-sm text-[#8A99A8] leading-relaxed mb-5 sm:mb-6">
                     {service.description}
                   </p>
                 </div>

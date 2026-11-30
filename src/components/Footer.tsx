@@ -1,23 +1,25 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useSyncExternalStore } from "react";
 import { ArrowUp } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "./SocialIcons";
+import SocialLinks from "./SocialLinks";
+
+const emptySubscribe = () => () => {};
 
 export default function Footer() {
-  const [currentYear, setCurrentYear] = useState<number>(2026);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  const currentYear = useSyncExternalStore(
+    emptySubscribe,
+    () => new Date().getFullYear(),
+    () => 2026
+  );
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="border-t border-[#E8EEF2]/15 bg-[#000412] py-12 relative z-10 font-mono">
+    <footer className="border-t border-[#E8EEF2]/15 bg-[#000412] pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12 relative z-10 font-mono">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Brand */}
@@ -36,38 +38,13 @@ export default function Footer() {
           </div>
 
           {/* Socials & Back to Top */}
-          <div className="flex items-center gap-4">
-            <a
-              href={PORTFOLIO_DATA.developer.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#8A99A8] hover:text-[#E8EEF2] transition-colors p-2 rounded-[4px] border border-[#E8EEF2]/10 hover:border-[#E8EEF2]/30"
-              aria-label="GitHub"
-            >
-              <GithubIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={PORTFOLIO_DATA.developer.socials.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#8A99A8] hover:text-[#E8EEF2] transition-colors p-2 rounded-[4px] border border-[#E8EEF2]/10 hover:border-[#E8EEF2]/30"
-              aria-label="LinkedIn"
-            >
-              <LinkedinIcon className="w-4 h-4" />
-            </a>
-            <a
-              href={PORTFOLIO_DATA.developer.socials.twitter}
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#8A99A8] hover:text-[#E8EEF2] transition-colors p-2 rounded-[4px] border border-[#E8EEF2]/10 hover:border-[#E8EEF2]/30"
-              aria-label="Twitter"
-            >
-              <TwitterIcon className="w-4 h-4" />
-            </a>
+          <div className="flex items-center gap-3 sm:gap-4">
+            <SocialLinks size="sm" />
 
             <button
+              type="button"
               onClick={scrollToTop}
-              className="p-2 rounded-[4px] bg-[#000412] hover:bg-white/[0.04] text-[#E8EEF2] hover:text-accent border border-[#E8EEF2]/20 transition-all ml-2"
+              className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center rounded-[4px] bg-[#000412] hover:bg-white/[0.04] active:bg-white/[0.08] text-[#E8EEF2] hover:text-accent border border-[#E8EEF2]/20 transition-all cursor-pointer"
               title="Back to Top"
               aria-label="Back to Top"
             >
@@ -76,7 +53,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-[#E8EEF2]/15 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8A99A8] gap-2">
+        <div className="mt-8 pt-6 border-t border-[#E8EEF2]/15 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8A99A8] gap-2 text-center sm:text-left">
           <div>
             &copy; {currentYear} {PORTFOLIO_DATA.developer.name}. All rights reserved.
           </div>

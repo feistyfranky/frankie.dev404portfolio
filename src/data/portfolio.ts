@@ -11,6 +11,7 @@ export interface Project {
   tags: string[];
   image?: string;
   logo?: string;
+  logoBg?: "light" | "dark";
   links: {
     demo?: string;
     github?: string;
@@ -48,6 +49,19 @@ export const PORTFOLIO_DATA = {
     location: "Takoradi, Ghana • Open to Remote Worldwide",
     email: "frankie.dev404@gmail.com",
     tagline: "I build fast, reliable, and user-friendly digital products that help businesses grow.",
+    hero: {
+      headlinePrefix: "I build fast, reliable web apps for",
+      headlineAccent: "growing",
+      headlineSuffix: "businesses.",
+      subtitle:
+        "Full-stack software engineer crafting responsive e-commerce storefronts, CSR scholarship portals, and educational platforms with Next.js, React, and TypeScript.",
+      currently: {
+        focus: "Designing & shipping production web apps",
+        stack: "Next.js, React, TypeScript, Tailwind CSS",
+        lastShipped: "Tertiary Scholars' Aid (TSA) Portal",
+        basedIn: "Takoradi, Ghana (GMT)",
+      },
+    },
     shortBio: "Hi, I'm Frank. I'm a software engineer with 5+ years of experience transforming ideas into polished web applications. I focus on clean code, intuitive design, and building software that just works.",
     aboutParagraphs: [
       "I specialize in building modern, responsive web applications from the ground up. Over the past 5 years, I've collaborated with early-stage startups and established businesses to deliver robust products that users love.",
@@ -55,8 +69,9 @@ export const PORTFOLIO_DATA = {
     ],
     socials: {
       github: "https://github.com/feistyfranky",
-      linkedin: "https://linkedin.com",
-      twitter: "https://x.com",
+      // Add your real profile URLs below when ready to display them:
+      linkedin: "",
+      twitter: "",
     },
     highlights: [
       { label: "Experience", value: "5+ Years", detail: "Professional software development" },
@@ -101,6 +116,7 @@ export const PORTFOLIO_DATA = {
       tags: ["Web Architecture", "Responsive Design", "UI/UX", "Interactive Maps", "REST APIs", "Educational Tech"],
       image: "/brightstart-hero.png",
       logo: "/brightstart-logo.png",
+      logoBg: "light",
       links: {
         demo: "https://stccijubileebrightstart.org/"
       }
@@ -122,6 +138,7 @@ export const PORTFOLIO_DATA = {
       tags: ["SPA Architecture", "Vue.js / Vite", "REST APIs", "Responsive E-Commerce", "UI/UX Design"],
       image: "/duchess-storefront.png",
       logo: "/duchessautocare-logo.jpg",
+      logoBg: "dark",
       links: {
         demo: "https://duchessautocare.com/"
       }
@@ -143,88 +160,9 @@ export const PORTFOLIO_DATA = {
       tags: ["Fullstack Architecture", "Vercel", "REST APIs", "Student Portal", "Role-Based Auth", "CSR Logistics"],
       image: "/tsa-hero.jpg",
       logo: "/tsa-logo.png",
+      logoBg: "light",
       links: {
         demo: "https://www.tertiaryscholarsaid.org/"
-      }
-    },
-    {
-      id: "workspace-hub",
-      title: "FlowDesk — Team Collaboration Suite",
-      category: "fullstack",
-      categoryLabel: "Web Application",
-      badge: "Featured Project",
-      tagline: "An intuitive workspace management tool for distributed teams.",
-      description: "A clean, modern productivity application allowing remote teams to organize projects, share real-time updates, and track milestones without the clutter of complex enterprise tools.",
-      impact: "Adopted by 15+ remote teams, improving weekly task completion visibility by 40%.",
-      features: [
-        "Interactive drag-and-drop task boards with instant team sync",
-        "Secure user authentication with role-based team permissions",
-        "Real-time notifications and activity timelines"
-      ],
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Node.js"],
-      links: {
-        demo: "https://github.com",
-        github: "https://github.com"
-      }
-    },
-    {
-      id: "analytics-portal",
-      title: "MetricPulse — Business Analytics Dashboard",
-      category: "web",
-      categoryLabel: "Dashboard & Analytics",
-      badge: "SaaS Product",
-      tagline: "Clear, actionable revenue and user metrics for small business owners.",
-      description: "A streamlined financial and growth dashboard that translates raw transaction data into easy-to-read charts, automated weekly reports, and churn alerts.",
-      impact: "Helped founders reduce weekly reporting time from 4 hours to under 15 minutes.",
-      features: [
-        "Automated data visualisations with interactive date filtering",
-        "Exportable PDF and spreadsheet executive summaries",
-        "Mobile-first responsive design for founders on the go"
-      ],
-      tags: ["React", "Next.js", "Tailwind CSS", "REST APIs", "Chart.js"],
-      links: {
-        demo: "https://github.com",
-        github: "https://github.com"
-      }
-    },
-    {
-      id: "commerce-platform",
-      title: "Aura Essentials — E-Commerce Storefront",
-      category: "web",
-      categoryLabel: "E-Commerce",
-      badge: "Client Project",
-      tagline: "High-converting online store with instant checkout and inventory tracking.",
-      description: "A custom online shopping experience engineered for maximum speed, seamless mobile browsing, and a friction-free checkout experience integrated with Stripe.",
-      impact: "Increased mobile checkout conversion rate by 28% compared to previous template.",
-      features: [
-        "Sub-second page load times with optimized product image delivery",
-        "Integrated secure card and Apple Pay / Google Pay checkout",
-        "Live stock sync and automated customer order confirmations"
-      ],
-      tags: ["Next.js", "TypeScript", "Stripe API", "Tailwind CSS"],
-      links: {
-        demo: "https://github.com",
-        github: "https://github.com"
-      }
-    },
-    {
-      id: "docu-share",
-      title: "DocuPortal — Secure Client Document Hub",
-      category: "fullstack",
-      categoryLabel: "Client Portal",
-      badge: "Enterprise Tool",
-      tagline: "A safe, encrypted document sharing portal for professional service firms.",
-      description: "Designed for accounting and legal firms to safely exchange confidential files with clients, collect digital signatures, and maintain audit trails.",
-      impact: "Successfully eliminated unencrypted email attachments for 200+ active clients.",
-      features: [
-        "End-to-end encrypted file uploads and download links",
-        "Client activity notifications and signature requests",
-        "Clean, straightforward interface tailored for non-technical users"
-      ],
-      tags: ["TypeScript", "Next.js", "PostgreSQL", "AWS S3", "Tailwind CSS"],
-      links: {
-        demo: "https://github.com",
-        github: "https://github.com"
       }
     }
   ] as Project[],

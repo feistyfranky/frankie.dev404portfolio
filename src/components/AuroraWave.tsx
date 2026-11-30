@@ -7,7 +7,7 @@ export default function AuroraWave() {
       aria-hidden="true"
     >
       <svg
-        className="w-full h-full min-w-[1000px] opacity-90"
+        className="absolute left-1/2 -translate-x-1/2 sm:static sm:translate-x-0 w-[950px] sm:w-full h-full sm:min-w-[1000px] opacity-85 sm:opacity-90"
         viewBox="0 0 1440 650"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

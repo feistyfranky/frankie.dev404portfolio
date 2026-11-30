@@ -3,20 +3,28 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, GraduationCap, Award, ExternalLink, X } from "lucide-react";
+import { Calendar, MapPin, GraduationCap, Award, ExternalLink } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
+import Modal from "./Modal";
+
+interface PreviewCertificate {
+  image: string;
+  title: string;
+  issuer: string;
+}
 
 export default function ExperienceTimeline() {
-  const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [previewCert, setPreviewCert] = useState<PreviewCertificate | null>(null);
+
   return (
-    <section id="experience" className="py-20 sm:py-24 border-t border-[#E8EEF2]/15 bg-[#000412] relative">
+    <section id="experience" className="py-14 sm:py-20 md:py-24 border-t border-[#E8EEF2]/15 bg-[#000412] relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
           <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
             Career History
           </span>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
             Work Experience
           </h2>
           <p className="text-sm sm:text-base text-[#E8EEF2] mt-3 leading-relaxed">
@@ -25,39 +33,39 @@ export default function ExperienceTimeline() {
         </div>
 
         {/* Experience Timeline */}
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {PORTFOLIO_DATA.experience.map((exp, idx) => (
             <motion.div
               key={idx}
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className="p-6 sm:p-7 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] hover:border-accent transition-all"
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.35, delay: Math.min(idx, 2) * 0.06 }}
+              className="p-4 sm:p-6 lg:p-7 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] hover:border-accent transition-all"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                <div>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+                <div className="min-w-0">
                   <h3 className="text-lg sm:text-xl font-bold text-white">
                     {exp.role}
                   </h3>
-                  <div className="text-sm font-medium text-accent flex items-center gap-2 mt-0.5">
+                  <div className="text-sm font-medium text-accent flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
                     <span>{exp.company}</span>
-                    <span className="text-[#8A99A8]">•</span>
-                    <span className="text-xs text-[#8A99A8] flex items-center gap-1 font-mono">
-                      <MapPin className="w-3 h-3" />
+                    <span className="hidden sm:inline text-[#8A99A8]" aria-hidden="true">•</span>
+                    <span className="text-xs text-[#8A99A8] inline-flex items-center gap-1 font-mono">
+                      <MapPin className="w-3 h-3 shrink-0" />
                       {exp.location}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-xs text-white bg-[#000412] px-3 py-1 rounded-[4px] border border-[#E8EEF2]/15 w-fit font-mono">
-                  <Calendar className="w-3.5 h-3.5 text-accent" />
+                <div className="flex items-center gap-1.5 text-xs text-white bg-[#000412] px-3 py-1 rounded-[4px] border border-[#E8EEF2]/15 w-fit shrink-0 font-mono">
+                  <Calendar className="w-3.5 h-3.5 text-accent shrink-0" />
                   <span>{exp.period}</span>
                 </div>
               </div>
 
               {exp.description && (
-                <p className="text-xs sm:text-sm text-[#E8EEF2] leading-relaxed mb-4">
+                <p className="text-[13px] sm:text-sm text-[#E8EEF2] leading-relaxed mb-4">
                   {exp.description}
                 </p>
               )}
@@ -65,7 +73,7 @@ export default function ExperienceTimeline() {
               {/* Achievements */}
               <div className="space-y-2 mb-4">
                 {exp.achievements.map((ach, aIdx) => (
-                  <div key={aIdx} className="flex items-start gap-2.5 text-xs text-[#E8EEF2]">
+                  <div key={aIdx} className="flex items-start gap-2.5 text-[13px] sm:text-xs text-[#E8EEF2]">
                     <span className="w-1.5 h-1.5 bg-accent mt-1.5 flex-shrink-0" />
                     <span className="leading-relaxed">{ach}</span>
                   </div>
@@ -88,29 +96,29 @@ export default function ExperienceTimeline() {
         </div>
 
         {/* Education Box */}
-        <div className="mt-8">
-          <div className="p-6 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+        <div className="mt-6 sm:mt-8">
+          <div className="p-4 sm:p-6 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
               <div className="w-10 h-10 rounded-[4px] bg-[#000412] border border-[#E8EEF2]/15 flex items-center justify-center text-accent flex-shrink-0">
                 <GraduationCap className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="text-base font-bold text-white">
                   {PORTFOLIO_DATA.education.degree}
                 </h4>
-                <p className="text-xs text-accent font-medium font-mono">
+                <p className="text-xs text-accent font-medium font-mono mt-0.5">
                   {PORTFOLIO_DATA.education.school}
                   {PORTFOLIO_DATA.education.period ? ` • ${PORTFOLIO_DATA.education.period}` : ""}
                 </p>
                 {PORTFOLIO_DATA.education.description && (
-                  <p className="text-xs text-[#8A99A8] mt-0.5">
+                  <p className="text-[13px] sm:text-xs text-[#8A99A8] mt-1 leading-relaxed">
                     {PORTFOLIO_DATA.education.description}
                   </p>
                 )}
               </div>
             </div>
 
-            <div className="text-xs text-[#E8EEF2] bg-[#000412] px-3 py-1.5 rounded-[4px] border border-[#E8EEF2]/15 font-mono">
+            <div className="text-xs text-[#E8EEF2] bg-[#000412] px-3 py-1.5 rounded-[4px] border border-[#E8EEF2]/15 font-mono shrink-0">
               BSc IT Degree
             </div>
           </div>
@@ -118,14 +126,14 @@ export default function ExperienceTimeline() {
 
         {/* Licenses & Certifications */}
         {PORTFOLIO_DATA.certifications && PORTFOLIO_DATA.certifications.length > 0 && (
-          <div className="mt-14">
-            <div className="flex items-center justify-between mb-6">
+          <div className="mt-12 sm:mt-14">
+            <div className="flex flex-wrap items-end justify-between gap-2 mb-6">
               <div>
                 <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-1 font-mono">
                   Credentials
                 </span>
                 <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-                  <Award className="w-5 h-5 text-accent" />
+                  <Award className="w-5 h-5 text-accent shrink-0" />
                   <span>Licenses & Certifications</span>
                 </h3>
               </div>
@@ -138,7 +146,7 @@ export default function ExperienceTimeline() {
               {PORTFOLIO_DATA.certifications.map((cert) => (
                 <div
                   key={cert.id}
-                  className="p-5 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] hover:border-accent transition-all flex flex-col justify-between group"
+                  className="p-4 sm:p-5 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412] hover:border-accent transition-all flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-start gap-3.5 mb-2">
@@ -154,15 +162,21 @@ export default function ExperienceTimeline() {
                         </div>
                       )}
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-2 mb-1">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-1.5">
                           <h4 className="text-sm font-semibold text-white group-hover:text-accent transition-colors leading-snug">
                             {cert.title}
                           </h4>
                           {cert.certificateImage ? (
                             <button
                               type="button"
-                              onClick={() => setPreviewImage(cert.certificateImage!)}
-                              className="inline-flex items-center gap-1 text-[11px] font-mono text-accent hover:underline shrink-0 px-2 py-0.5 rounded-[4px] border border-accent/30 hover:border-accent bg-[#000412] transition-colors cursor-pointer"
+                              onClick={() =>
+                                setPreviewCert({
+                                  image: cert.certificateImage!,
+                                  title: cert.title,
+                                  issuer: cert.issuer,
+                                })
+                              }
+                              className="inline-flex items-center justify-center gap-1.5 text-[11px] font-mono text-accent hover:underline shrink-0 w-fit min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:px-2 sm:py-0.5 rounded-[4px] border border-accent/30 hover:border-accent active:bg-accent/10 bg-[#000412] transition-colors cursor-pointer"
                             >
                               <span>View certificate</span>
                               <ExternalLink className="w-3 h-3" />
@@ -172,13 +186,13 @@ export default function ExperienceTimeline() {
                               href={cert.url}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-[11px] font-mono text-accent hover:underline shrink-0 px-2 py-0.5 rounded-[4px] border border-accent/30 hover:border-accent bg-[#000412] transition-colors"
+                              className="inline-flex items-center justify-center gap-1.5 text-[11px] font-mono text-accent hover:underline shrink-0 w-fit min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:px-2 sm:py-0.5 rounded-[4px] border border-accent/30 hover:border-accent active:bg-accent/10 bg-[#000412] transition-colors"
                             >
                               <span>Show credential</span>
                               <ExternalLink className="w-3 h-3" />
                             </a>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#8A99A8] shrink-0 px-2 py-0.5 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412]">
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#8A99A8] shrink-0 w-fit px-2 py-0.5 rounded-[4px] border border-[#E8EEF2]/15 bg-[#000412]">
                               <span>Show credential</span>
                               <ExternalLink className="w-3 h-3" />
                             </span>
@@ -207,8 +221,14 @@ export default function ExperienceTimeline() {
                       cert.certificateImage ? (
                         <button
                           type="button"
-                          onClick={() => setPreviewImage(cert.certificateImage!)}
-                          className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#E8EEF2] bg-[#000412] px-2.5 py-1 rounded-[4px] border border-[#E8EEF2]/15 hover:border-accent font-mono transition-colors cursor-pointer text-left"
+                          onClick={() =>
+                            setPreviewCert({
+                              image: cert.certificateImage!,
+                              title: cert.title,
+                              issuer: cert.issuer,
+                            })
+                          }
+                          className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-[#E8EEF2] bg-[#000412] min-h-[40px] sm:min-h-0 px-3 py-2 sm:px-2.5 sm:py-1 rounded-[4px] border border-[#E8EEF2]/15 hover:border-accent active:border-accent font-mono transition-colors cursor-pointer text-left"
                         >
                           <span>📜 {cert.mediaLabel}</span>
                           <span className="text-[10px] text-accent font-mono ml-1">↗ View</span>
@@ -221,7 +241,7 @@ export default function ExperienceTimeline() {
                     )}
 
                     {cert.description && (
-                      <p className="text-xs text-[#8A99A8] mt-3 leading-relaxed border-t border-[#E8EEF2]/10 pt-2.5">
+                      <p className="text-[13px] sm:text-xs text-[#8A99A8] mt-3 leading-relaxed border-t border-[#E8EEF2]/10 pt-2.5">
                         {cert.description}
                       </p>
                     )}
@@ -233,56 +253,43 @@ export default function ExperienceTimeline() {
         )}
 
         {/* Certificate Preview Modal */}
-        {previewImage && (
-          <div
-            className="fixed inset-0 z-50 bg-[#000412]/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-            onClick={() => setPreviewImage(null)}
-          >
-            <div
-              className="relative max-w-3xl w-full bg-[#000412] border border-[#E8EEF2]/20 rounded-[6px] p-4 shadow-2xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-[#E8EEF2]/15 mb-3">
-                <span className="text-xs font-mono text-accent uppercase tracking-wider">
-                  Verified Certificate Document
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPreviewImage(null)}
-                  className="text-[#8A99A8] hover:text-white p-1 rounded hover:bg-[#E8EEF2]/10 transition-colors cursor-pointer"
-                  aria-label="Close preview"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              <div className="relative w-full aspect-[701/494] overflow-hidden rounded-[4px] border border-[#E8EEF2]/10 bg-white">
-                <Image
-                  src={previewImage}
-                  alt="Verified Certificate"
-                  fill
-                  className="object-contain"
-                  priority
-                />
-              </div>
-
-              <div className="mt-3 pt-3 border-t border-[#E8EEF2]/15 flex items-center justify-between">
+        <Modal
+          open={previewCert !== null}
+          onClose={() => setPreviewCert(null)}
+          title={previewCert?.title ?? "Verified Certificate Document"}
+          headerLabel="Verified Certificate Document"
+          footer={
+            previewCert && (
+              <>
                 <span className="text-xs font-mono text-[#8A99A8]">
-                  AmaliTech Voluntary Internship Programme
+                  {previewCert.issuer} · {previewCert.title}
                 </span>
                 <a
-                  href={previewImage}
+                  href={previewCert.image}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-xs font-mono text-accent hover:underline inline-flex items-center gap-1.5"
+                  className="min-h-[40px] sm:min-h-0 px-1 -mx-1 text-xs font-mono text-accent hover:underline inline-flex items-center gap-1.5"
                 >
                   <span>Open raw image</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
-              </div>
+              </>
+            )
+          }
+        >
+          {previewCert && (
+            <div className="relative w-full aspect-[701/494] max-h-[65dvh] overflow-hidden rounded-[4px] border border-[#E8EEF2]/10 bg-white">
+              <Image
+                src={previewCert.image}
+                alt={previewCert.title}
+                fill
+                loading="eager"
+                sizes="(max-width: 768px) 94vw, 736px"
+                className="object-contain"
+              />
             </div>
-          </div>
-        )}
+          )}
+        </Modal>
       </div>
     </section>
   );
