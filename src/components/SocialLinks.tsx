@@ -1,12 +1,18 @@
 import { Mail } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "./SocialIcons";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  TwitterIcon,
+  WhatsappIcon,
+} from "./SocialIcons";
 
 const PLACEHOLDER_URLS = new Set([
   "https://linkedin.com",
   "https://www.linkedin.com",
   "https://x.com",
   "https://twitter.com",
+  "https://wa.me",
 ]);
 
 function isValidProfileUrl(url: string | undefined): url is string {
@@ -21,7 +27,8 @@ export interface SocialLinksProps {
 }
 
 /**
- * Renders configured developer social links and an optional direct mailto action.
+ * Renders configured developer social links (LinkedIn, GitHub, WhatsApp, and
+ * optional direct mailto action).
  */
 export default function SocialLinks({
   size = "sm",
@@ -30,6 +37,14 @@ export default function SocialLinks({
   const { socials, email } = PORTFOLIO_DATA.developer;
 
   const items = [
+    isValidProfileUrl(socials.linkedin)
+      ? {
+          label: "LinkedIn",
+          href: socials.linkedin,
+          external: true,
+          Icon: LinkedinIcon,
+        }
+      : null,
     isValidProfileUrl(socials.github)
       ? {
           label: "GitHub",
@@ -38,12 +53,12 @@ export default function SocialLinks({
           Icon: GithubIcon,
         }
       : null,
-    isValidProfileUrl(socials.linkedin)
+    isValidProfileUrl(socials.whatsapp)
       ? {
-          label: "LinkedIn",
-          href: socials.linkedin,
+          label: "WhatsApp",
+          href: socials.whatsapp,
           external: true,
-          Icon: LinkedinIcon,
+          Icon: WhatsappIcon,
         }
       : null,
     isValidProfileUrl(socials.twitter)

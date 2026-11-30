@@ -68,9 +68,9 @@ export const PORTFOLIO_DATA = {
       "My philosophy is simple: write clean, maintainable code, communicate clearly, and always keep the end-user experience front and center. Whether building an interactive customer portal, an e-commerce platform, or an internal dashboard, I focus on performance, security, and simplicity."
     ],
     socials: {
+      linkedin: "https://www.linkedin.com/in/kodi-frank-3a4b6b285/",
       github: "https://github.com/feistyfranky",
-      // Add your real profile URLs below when ready to display them:
-      linkedin: "",
+      whatsapp: "https://wa.me/233257612817",
       twitter: "",
     },
     highlights: [
