@@ -104,7 +104,7 @@ export default function Navbar() {
               FK
             </div>
             <div className="min-w-0">
-              <span className="font-semibold text-sm tracking-tight text-white block leading-tight truncate">
+              <span className="font-semibold text-sm tracking-tight text-ink block leading-tight truncate">
                 {PORTFOLIO_DATA.developer.name}
               </span>
               <span className="text-[11px] text-ink-muted block font-mono font-normal truncate">
@@ -124,7 +124,7 @@ export default function Navbar() {
                   aria-current={isActive ? "location" : undefined}
                   className={`px-2.5 py-1 transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
                     isActive
-                      ? "text-accent-bright font-medium"
+                      ? "text-accent font-medium"
                       : "text-ink-muted hover:text-ink"
                   }`}
                 >
@@ -138,7 +138,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink bg-surface hover:bg-white/[0.04] border border-line-strong hover:border-accent-bright hover:text-white px-3.5 py-1.5 rounded-[4px] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink bg-surface hover:bg-white/[0.04] border border-line-strong hover:border-accent hover:text-ink px-3.5 py-1.5 rounded-[4px] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
             >
               <span>Get in Touch ↗</span>
             </a>
@@ -148,7 +148,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 text-ink rounded-[4px] border border-line-strong bg-surface hover:border-accent-bright active:bg-white/[0.06] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent cursor-pointer"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 text-ink rounded-[4px] border border-line-strong bg-surface hover:border-accent active:bg-white/[0.06] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent cursor-pointer"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
@@ -175,13 +175,13 @@ export default function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`min-h-[44px] flex items-center justify-between px-3.5 py-2.5 active:bg-white/[0.08] rounded-[4px] hover:bg-white/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
                       isActive
-                        ? "text-accent-bright bg-white/[0.04]"
-                        : "text-ink hover:text-white"
+                        ? "text-accent bg-white/[0.04]"
+                        : "text-ink hover:text-ink"
                     }`}
                   >
                     <span>{link.label}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent-bright" aria-hidden="true" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                     )}
                   </a>
                 );
@@ -191,7 +191,7 @@ export default function Navbar() {
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full min-h-[44px] flex items-center justify-center py-3 px-4 text-sm font-semibold text-canvas bg-accent hover:bg-accent-bright active:opacity-90 rounded-[4px] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+                  className="w-full min-h-[44px] flex items-center justify-center py-3 px-4 text-sm font-semibold text-canvas bg-mint hover:bg-mint-hover active:opacity-90 rounded-[4px] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
                 >
                   Get in Touch ↗
                 </a>

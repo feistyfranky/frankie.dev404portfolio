@@ -19,11 +19,11 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-[4px] bg-surface border border-line-strong flex items-center justify-center font-bold text-xs text-accent-bright">
+            <div className="w-8 h-8 rounded-[4px] bg-surface border border-line-strong flex items-center justify-center font-bold text-xs text-accent">
               FK
             </div>
             <div>
-              <span className="text-sm font-semibold text-white block font-sans">
+              <span className="text-sm font-semibold text-ink block font-sans">
                 {PORTFOLIO_DATA.developer.name}
               </span>
               <p className="text-xs text-ink-muted">

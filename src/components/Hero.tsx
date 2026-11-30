@@ -42,9 +42,9 @@ export default function Hero() {
                 />
               </div>
 
-              <h1 className="text-[32px] sm:text-4xl md:text-[54px] font-semibold tracking-tight leading-[1.08] md:leading-[1.05] text-white mb-5 sm:mb-6 max-w-[16ch]">
+              <h1 className="text-[32px] sm:text-4xl md:text-[54px] font-semibold tracking-tight leading-[1.08] md:leading-[1.05] text-ink mb-5 sm:mb-6 max-w-[16ch]">
                 {hero.headlinePrefix}{" "}
-                <span className="text-accent-bright font-medium">
+                <span className="text-accent font-medium">
                   {hero.headlineAccent}
                 </span>{" "}
                 {hero.headlineSuffix}
@@ -57,10 +57,10 @@ export default function Hero() {
 
             {/* Left-aligned buttons row with gap-3 */}
             <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto mb-2 md:mb-0">
-              {/* Primary CTA: Emerald #10B981 -> hover #34D399 */}
+              {/* Primary CTA: Crisp Mint (#34D399) */}
               <a
                 href="#projects"
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-5 py-2.5 rounded-[4px] text-xs font-mono font-semibold bg-accent hover:bg-accent-bright text-canvas active:opacity-90 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 sm:px-5 py-2.5 rounded-[4px] text-xs font-mono font-semibold bg-mint hover:bg-mint-hover text-canvas active:opacity-90 transition-colors duration-150 whitespace-nowrap focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
               >
                 <span>View projects →</span>
               </a>
@@ -69,7 +69,7 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-[4px] text-xs font-mono text-ink bg-surface/90 border border-line-strong hover:border-accent-bright hover:text-white active:bg-white/[0.06] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2.5 rounded-[4px] text-xs font-mono text-ink bg-surface/90 border border-line-strong hover:border-accent hover:text-ink active:bg-white/[0.06] transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
               >
                 <span aria-live="polite">
                   {emailCopied ? "Email copied!" : "Email me →"}
@@ -81,12 +81,12 @@ export default function Hero() {
           {/* Right Column (col-span-5): "Currently" Elevated Card */}
           <div className="md:col-span-5 w-full flex flex-col">
             <div className="w-full h-full rounded-[4px] border border-line bg-surface font-mono text-xs divide-y divide-line flex flex-col justify-between">
-              {/* NOW - emerald highlight */}
+              {/* NOW - Electric Sky highlight */}
               <div className="p-3.5 sm:p-4 flex flex-col justify-center gap-1 flex-1">
                 <span className="text-[11px] text-ink-muted uppercase tracking-wider">
                   NOW
                 </span>
-                <span className="text-accent-bright font-medium">
+                <span className="text-accent font-medium">
                   {hero.currently.focus}
                 </span>
               </div>

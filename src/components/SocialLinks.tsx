@@ -81,8 +81,8 @@ export default function SocialLinks({
 
   const buttonClass =
     size === "md"
-      ? "min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-[4px] bg-surface border border-line text-ink hover:text-accent-bright hover:border-line-strong active:border-accent transition-all focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
-      : "w-11 h-11 sm:w-9 sm:h-9 rounded-[4px] border border-line bg-surface inline-flex items-center justify-center text-ink-muted hover:text-accent-bright hover:border-line-strong active:border-accent transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent";
+      ? "min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-[4px] bg-surface border border-line text-ink hover:text-accent hover:border-accent active:border-accent transition-all focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+      : "w-11 h-11 sm:w-9 sm:h-9 rounded-[4px] border border-line bg-surface inline-flex items-center justify-center text-ink-muted hover:text-accent hover:border-accent active:border-accent transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent";
 
   const iconClass = size === "md" ? "w-5 h-5" : "w-4 h-4";
 

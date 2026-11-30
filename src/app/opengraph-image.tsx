@@ -18,10 +18,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#070B10",
-          color: "#F1F5F9",
+          backgroundColor: "#070A0F",
+          color: "#F8FAFC",
           padding: "64px 72px",
-          borderTop: "6px solid #10B981",
+          borderTop: "6px solid #38BDF8",
           fontFamily: "system-ui, -apple-system, sans-serif",
         }}
       >
@@ -38,20 +38,20 @@ export default function OpenGraphImage() {
                 width: "56px",
                 height: "56px",
                 borderRadius: "8px",
-                border: "1px solid rgba(255, 255, 255, 0.14)",
-                backgroundColor: "#0F172A",
+                border: "1px solid #1E293B",
+                backgroundColor: "#0E141F",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
                 fontSize: "24px",
                 fontWeight: 700,
-                color: "#34D399",
+                color: "#38BDF8",
               }}
             >
               FK
             </div>
             <div style={{ display: "flex", flexDirection: "column" }}>
-              <span style={{ fontSize: "26px", fontWeight: 700, color: "#FFFFFF" }}>
+              <span style={{ fontSize: "26px", fontWeight: 700, color: "#F8FAFC" }}>
                 {PORTFOLIO_DATA.developer.name}
               </span>
               <span style={{ fontSize: "18px", color: "#94A3B8" }}>
@@ -68,7 +68,7 @@ export default function OpenGraphImage() {
               padding: "10px 18px",
               borderRadius: "6px",
               border: "1px solid rgba(52, 211, 153, 0.35)",
-              backgroundColor: "#0F172A",
+              backgroundColor: "#0E141F",
               fontSize: "18px",
               color: "#34D399",
             }}
@@ -83,7 +83,7 @@ export default function OpenGraphImage() {
               fontSize: "58px",
               fontWeight: 700,
               lineHeight: 1.12,
-              color: "#FFFFFF",
+              color: "#F8FAFC",
               letterSpacing: "-0.02em",
             }}
           >
@@ -99,14 +99,14 @@ export default function OpenGraphImage() {
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+            borderTop: "1px solid #1E293B",
             paddingTop: "24px",
             fontSize: "20px",
             color: "#94A3B8",
           }}
         >
           <span>{PORTFOLIO_DATA.developer.location}</span>
-          <span style={{ color: "#34D399" }}>{PORTFOLIO_DATA.developer.email}</span>
+          <span style={{ color: "#38BDF8" }}>{PORTFOLIO_DATA.developer.email}</span>
         </div>
       </div>
     ),

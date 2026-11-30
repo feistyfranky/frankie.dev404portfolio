@@ -14,23 +14,23 @@ export default function AuroraWave() {
         preserveAspectRatio="none"
       >
         <defs>
-          {/* Main Gradient fading in/out at screen edges */}
+          {/* Main Gradient fading in/out at screen edges (Electric Sky) */}
           <linearGradient id="aurora-grad-main" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#10B981" stopOpacity="0" />
-            <stop offset="12%" stopColor="#10B981" stopOpacity="0.35" />
-            <stop offset="42%" stopColor="#34D399" stopOpacity="0.9" />
-            <stop offset="68%" stopColor="#6EE7B7" stopOpacity="0.85" />
-            <stop offset="88%" stopColor="#10B981" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
+            <stop offset="12%" stopColor="#38BDF8" stopOpacity="0.35" />
+            <stop offset="42%" stopColor="#38BDF8" stopOpacity="0.9" />
+            <stop offset="68%" stopColor="#7DD3FC" stopOpacity="0.85" />
+            <stop offset="88%" stopColor="#38BDF8" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
           </linearGradient>
 
-          {/* Secondary Gradient */}
+          {/* Secondary Gradient (Crisp Mint harmonic echo) */}
           <linearGradient id="aurora-grad-echo" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#10B981" stopOpacity="0" />
-            <stop offset="20%" stopColor="#10B981" stopOpacity="0.2" />
-            <stop offset="50%" stopColor="#34D399" stopOpacity="0.5" />
-            <stop offset="82%" stopColor="#10B981" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+            <stop offset="0%" stopColor="#34D399" stopOpacity="0" />
+            <stop offset="20%" stopColor="#34D399" stopOpacity="0.22" />
+            <stop offset="50%" stopColor="#34D399" stopOpacity="0.52" />
+            <stop offset="82%" stopColor="#34D399" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
           </linearGradient>
 
           {/* Diffuse Wide Ambient Glow */}

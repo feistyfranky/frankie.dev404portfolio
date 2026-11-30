@@ -11,13 +11,13 @@ export default function ServicesSection() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-          <span className="text-xs font-semibold text-accent-bright uppercase tracking-wider block mb-2 font-mono">
+          <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
             What I Do
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tracking-tight">
             Services & Expertise
           </h2>
-          <p className="text-sm sm:text-base text-ink/90 mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed">
             Everything you need to launch, scale, or modernize your digital products.
           </p>
         </div>
@@ -33,11 +33,11 @@ export default function ServicesSection() {
                 className="p-5 sm:p-7 rounded-[4px] border border-line bg-surface hover:border-line-strong transition-colors flex flex-col justify-between"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-[4px] bg-surface-nested border border-line flex items-center justify-center text-accent-bright mb-4 sm:mb-5">
+                  <div className="w-10 h-10 rounded-[4px] bg-surface-nested border border-line flex items-center justify-center text-accent mb-4 sm:mb-5">
                     <Icon className="w-5 h-5" />
                   </div>
 
-                  <h3 className="text-lg font-semibold text-white mb-2 sm:mb-2.5">
+                  <h3 className="text-lg font-semibold text-ink mb-2 sm:mb-2.5">
                     {service.title}
                   </h3>
 

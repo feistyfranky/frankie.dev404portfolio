@@ -28,9 +28,9 @@ export default function AvailabilityStatus({
 
   return (
     <div className="inline-flex items-start sm:items-center gap-2.5 rounded-[4px] border border-line bg-surface px-3 py-2 sm:py-1.5 font-mono text-xs tracking-wide text-ink-muted max-w-full">
-      {/* 6px solid emerald status indicator */}
+      {/* Live status indicator in Crisp Mint (#34D399) */}
       <span
-        className="w-1.5 h-1.5 rounded-full bg-accent-bright shrink-0 mt-[5px] sm:mt-0"
+        className="w-1.5 h-1.5 rounded-full bg-mint shrink-0 mt-[5px] sm:mt-0"
         aria-hidden="true"
       />
 
@@ -43,12 +43,12 @@ export default function AvailabilityStatus({
           ·
         </span>
 
-        {/* Copy button with emerald underline */}
+        {/* Copy button with Electric Sky underline */}
         <button
           type="button"
           onClick={handleCopy}
           aria-label="Copy email address"
-          className="inline-flex items-center min-h-[36px] sm:min-h-0 px-1.5 -mx-1.5 -my-1.5 sm:my-0 text-ink underline decoration-accent-bright underline-offset-4 hover:text-white active:text-accent-bright transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent cursor-pointer"
+          className="inline-flex items-center min-h-[36px] sm:min-h-0 px-1.5 -mx-1.5 -my-1.5 sm:my-0 text-ink underline decoration-accent underline-offset-4 hover:text-accent active:text-accent transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent cursor-pointer"
         >
           <span aria-live="polite">
             {copied ? "Copied" : "Copy email"}

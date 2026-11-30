@@ -47,13 +47,13 @@ export default function ProjectsSection() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span className="text-xs font-semibold text-accent-bright uppercase tracking-wider block mb-2 font-mono">
+          <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
             Portfolio
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tracking-tight">
             Featured Projects
           </h2>
-          <p className="text-sm sm:text-base text-ink/90 mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed">
             Real-world applications built for usability, performance, and business growth.
           </p>
         </div>
@@ -119,7 +119,8 @@ export default function ProjectsSection() {
                       <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                         {project.categoryLabel}
                       </span>
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent-bright border border-accent/30">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/15 text-mint border border-mint/30">
+                        <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
                         {project.badge}
                       </span>
                     </div>
@@ -129,7 +130,8 @@ export default function ProjectsSection() {
                         <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                           {project.categoryLabel}
                         </span>
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent-bright border border-accent/30">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/15 text-mint border border-mint/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
                           {project.badge}
                         </span>
                       </div>
@@ -168,7 +170,8 @@ export default function ProjectsSection() {
                         <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                           {project.categoryLabel}
                         </span>
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-accent/15 text-accent-bright border border-accent/30">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/15 text-mint border border-mint/30">
+                          <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
                           {project.badge}
                         </span>
                       </div>
@@ -190,20 +193,20 @@ export default function ProjectsSection() {
                         </div>
                       )}
                       <div className="min-w-0">
-                        <h3 className="text-lg sm:text-xl font-bold text-white group-hover:text-accent-bright transition-colors leading-snug">
+                        <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition-colors leading-snug">
                           {project.title}
                         </h3>
                       </div>
                     </div>
 
-                    <p className="text-[13px] sm:text-sm text-ink/90 leading-relaxed mb-4">
+                    <p className="text-[13px] sm:text-sm text-ink-muted leading-relaxed mb-4">
                       {project.description}
                     </p>
 
                     {/* Business Impact Box */}
                     <div className="p-3.5 rounded-[4px] bg-surface-nested border border-line mb-4">
-                      <div className="text-xs font-semibold text-accent-bright flex items-center gap-1.5 mb-1 font-mono">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-accent-bright shrink-0" />
+                      <div className="text-xs font-semibold text-accent flex items-center gap-1.5 mb-1 font-mono">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
                         <span>Real-World Impact</span>
                       </div>
                       <p className="text-[13px] sm:text-xs text-ink/90 leading-relaxed">
@@ -236,7 +239,7 @@ export default function ProjectsSection() {
                           href={project.links.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-2.5 sm:py-2 rounded-[4px] text-xs font-semibold text-canvas bg-accent hover:bg-accent-bright active:opacity-90 transition-colors whitespace-nowrap"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-2.5 sm:py-2 rounded-[4px] text-xs font-semibold text-canvas bg-mint hover:bg-mint-hover active:opacity-90 transition-colors whitespace-nowrap"
                         >
                           <span>Live Preview</span>
                           <ExternalLink className="w-3.5 h-3.5 text-canvas" />
@@ -246,10 +249,10 @@ export default function ProjectsSection() {
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-mono font-medium text-ink hover:text-white bg-surface-nested hover:border-line-strong active:border-accent border border-line-strong transition-colors whitespace-nowrap cursor-pointer"
+                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-mono font-medium text-ink hover:text-ink bg-surface-nested hover:border-accent active:border-accent border border-line-strong transition-colors whitespace-nowrap cursor-pointer"
                       >
                         <span>Case Study</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-accent-bright" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-accent" />
                       </button>
 
                       {project.links.github && (
@@ -257,7 +260,7 @@ export default function ProjectsSection() {
                           href={project.links.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-medium text-ink hover:text-white bg-surface-nested hover:border-line-strong active:border-accent border border-line-strong transition-colors whitespace-nowrap"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-medium text-ink hover:text-ink bg-surface-nested hover:border-accent active:border-accent border border-line-strong transition-colors whitespace-nowrap"
                         >
                           <GithubIcon className="w-3.5 h-3.5" />
                           <span>Source Code</span>
@@ -293,7 +296,7 @@ export default function ProjectsSection() {
                       href={selectedProject.links.demo}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-[4px] text-xs font-semibold text-canvas bg-accent hover:bg-accent-bright transition-colors"
+                      className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-[4px] text-xs font-semibold text-canvas bg-mint hover:bg-mint-hover transition-colors"
                     >
                       <span>Visit Live Site</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -335,18 +338,18 @@ export default function ProjectsSection() {
                     />
                   </div>
                 )}
-                <h3 className="text-xl sm:text-2xl font-bold text-white">
+                <h3 className="text-xl sm:text-2xl font-bold text-ink">
                   {selectedProject.title}
                 </h3>
               </div>
 
-              <p className="text-sm text-ink leading-relaxed">
+              <p className="text-sm text-ink-muted leading-relaxed">
                 {selectedProject.description}
               </p>
 
               <div className="p-3.5 rounded-[4px] bg-surface-nested border border-line">
-                <div className="text-xs font-semibold text-accent-bright flex items-center gap-1.5 mb-1 font-mono">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent-bright shrink-0" />
+                <div className="text-xs font-semibold text-accent flex items-center gap-1.5 mb-1 font-mono">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
                   <span>Real-World Impact</span>
                 </div>
                 <p className="text-xs sm:text-sm text-ink leading-relaxed">
