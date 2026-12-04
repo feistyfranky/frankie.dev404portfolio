@@ -27,7 +27,7 @@ export default function AvailabilityStatus({
   };
 
   return (
-    <div className="inline-flex flex-col md:flex-row md:items-center gap-1.5 md:gap-2.5 rounded-lg border border-border bg-surface px-3.5 py-2.5 md:py-2 font-mono text-xs tracking-wide text-muted max-w-full">
+    <div className="inline-flex flex-col md:flex-row md:items-center gap-1.5 md:gap-2.5 rounded-md border border-border bg-surface px-3.5 py-2.5 md:py-2 font-mono text-xs tracking-wide text-muted max-w-full">
       <div className="flex items-center gap-2">
         {/* Status marker square */}
         <span

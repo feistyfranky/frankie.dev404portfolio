@@ -65,7 +65,7 @@ export default function Modal({
       onClick={onClose}
     >
       <div
-        className={`relative ${maxWidthClass} w-full max-h-[90dvh] flex flex-col bg-surface border border-border rounded-lg p-4 sm:p-6 shadow-sm overflow-hidden`}
+        className={`relative ${maxWidthClass} w-full max-h-[90dvh] flex flex-col bg-surface border border-border rounded-md p-4 sm:p-6 shadow-sm overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 border-b border-border mb-3 shrink-0">
@@ -75,7 +75,7 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-text hover:text-accent rounded-md border border-transparent hover:border-border transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-text hover:text-accent rounded-md border border-transparent hover:border-border transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />

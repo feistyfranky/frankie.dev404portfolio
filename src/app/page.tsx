@@ -24,19 +24,19 @@ export default function Home() {
         {/* Hero Section */}
         <Hero />
 
+        {/* Real-World Projects Showcase */}
+        <ProjectsSection />
+
         {/* About Me & Principles */}
         <AboutSection />
 
         {/* Services & Capabilities */}
         <ServicesSection />
 
-        {/* Real-World Projects Showcase */}
-        <ProjectsSection />
-
         {/* Career Experience & Education */}
         <ExperienceTimeline />
 
-        {/* Contact Form & Availability */}
+        {/* Contact Form */}
         <ContactSection />
       </main>
 

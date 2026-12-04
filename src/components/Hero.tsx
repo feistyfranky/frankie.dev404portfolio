@@ -20,11 +20,11 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 bg-bg">
+    <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-bg">
       {/* Container aligned with Nav (max-w-6xl mx-auto px-4 sm:px-6 lg:px-8) */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl flex flex-col items-start text-left">
-          <h1 className="text-[32px] sm:text-4xl md:text-[54px] font-semibold tracking-tight leading-[1.08] md:leading-[1.05] text-text mb-5 sm:mb-6 max-w-[18ch]">
+          <h1 className="text-[32px] sm:text-4xl md:text-[52px] font-semibold tracking-tight leading-[1.08] md:leading-[1.06] text-text mb-5 sm:mb-6">
             {hero.headlinePrefix}{" "}
             <span className="text-accent font-semibold">
               {hero.headlineAccent}

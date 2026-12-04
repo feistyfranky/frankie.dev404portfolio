@@ -5,9 +5,9 @@ import { Menu, X } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
 const NAV_LINKS = [
+  { id: "projects", label: "Projects", href: "#projects" },
   { id: "about", label: "About", href: "#about" },
   { id: "services", label: "Services", href: "#services" },
-  { id: "projects", label: "Projects", href: "#projects" },
   { id: "experience", label: "Experience", href: "#experience" },
   { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
