@@ -278,7 +278,7 @@ export default function ContactSection() {
                   {submitError && (
                     <div
                       role="alert"
-                      className="p-3 rounded-[4px] border border-red-400/40 bg-red-500/10 text-xs font-mono text-red-200"
+                      className="p-3 rounded-[4px] border border-red-300 bg-red-50 text-xs font-mono text-red-700"
                     >
                       {submitError}
                     </div>
@@ -302,11 +302,11 @@ export default function ContactSection() {
                         onChange={(e) => handleFieldChange("name", e.target.value)}
                         placeholder="John Smith"
                         className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-[4px] bg-surface-nested border ${
-                          fieldErrors.name ? "border-red-400/70" : "border-line-strong"
+                          fieldErrors.name ? "border-red-500" : "border-line-strong"
                         } focus:border-accent text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-colors`}
                       />
                       {fieldErrors.name && (
-                        <p id="contact-name-error" role="alert" className="mt-1.5 text-xs font-mono text-red-300">
+                        <p id="contact-name-error" role="alert" className="mt-1.5 text-xs font-mono text-red-600">
                           {fieldErrors.name}
                         </p>
                       )}
@@ -332,11 +332,11 @@ export default function ContactSection() {
                         onChange={(e) => handleFieldChange("email", e.target.value)}
                         placeholder="john@example.com"
                         className={`w-full min-h-[44px] px-3.5 py-2.5 rounded-[4px] bg-surface-nested border ${
-                          fieldErrors.email ? "border-red-400/70" : "border-line-strong"
+                          fieldErrors.email ? "border-red-500" : "border-line-strong"
                         } focus:border-accent text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-colors`}
                       />
                       {fieldErrors.email && (
-                        <p id="contact-email-error" role="alert" className="mt-1.5 text-xs font-mono text-red-300">
+                        <p id="contact-email-error" role="alert" className="mt-1.5 text-xs font-mono text-red-600">
                           {fieldErrors.email}
                         </p>
                       )}
@@ -375,11 +375,11 @@ export default function ContactSection() {
                       onChange={(e) => handleFieldChange("message", e.target.value)}
                       placeholder="Tell me a bit about what you need or what you are looking for..."
                       className={`w-full px-3.5 py-2.5 rounded-[4px] bg-surface-nested border ${
-                        fieldErrors.message ? "border-red-400/70" : "border-line-strong"
+                        fieldErrors.message ? "border-red-500" : "border-line-strong"
                       } focus:border-accent text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-colors resize-y min-h-[120px]`}
                     />
                     {fieldErrors.message && (
-                      <p id="contact-message-error" role="alert" className="mt-1.5 text-xs font-mono text-red-300">
+                      <p id="contact-message-error" role="alert" className="mt-1.5 text-xs font-mono text-red-600">
                         {fieldErrors.message}
                       </p>
                     )}

@@ -15,6 +15,12 @@ const CATEGORY_LABELS: Record<string, string> = {
   mobile: "Mobile",
 };
 
+function getLogoBackdropClass(logoBg?: Project["logoBg"]): string {
+  if (logoBg === "light") return "bg-white";
+  if (logoBg === "dark") return "bg-[#070A0F]";
+  return "bg-surface-nested";
+}
+
 export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -82,7 +88,7 @@ export default function ProjectsSection() {
                   <span>{cat.label}</span>
                   <span
                     className={`text-[11px] ${
-                      isSelected ? "text-canvas/80" : "text-ink-muted/75"
+                      isSelected ? "text-canvas/90" : "text-ink-muted"
                     }`}
                   >
                     {cat.count}
@@ -97,8 +103,7 @@ export default function ProjectsSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-8">
           {filteredProjects.map((project, idx) => {
             const isFeatured = useFeaturedHeroCard && idx === 0;
-            const logoBackdrop =
-              project.logoBg === "light" ? "bg-white" : "bg-surface-nested";
+            const logoBackdrop = getLogoBackdropClass(project.logoBg);
 
             return (
               <motion.article
@@ -119,7 +124,7 @@ export default function ProjectsSection() {
                       <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                         {project.categoryLabel}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/15 text-mint border border-mint/30">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/10 text-mint border border-mint/25">
                         <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
                         {project.badge}
                       </span>
@@ -130,7 +135,7 @@ export default function ProjectsSection() {
                         <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                           {project.categoryLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/15 text-mint border border-mint/30">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/10 text-mint border border-mint/25">
                           <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
                           {project.badge}
                         </span>
@@ -156,7 +161,7 @@ export default function ProjectsSection() {
                             ? "(max-width: 767px) calc(100vw - 4rem), 480px"
                             : "(max-width: 767px) calc(100vw - 4rem), 450px"
                         }
-                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500 opacity-95 group-hover:opacity-100"
+                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
                       />
                     </button>
                   </div>
@@ -170,7 +175,7 @@ export default function ProjectsSection() {
                         <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
                           {project.categoryLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/15 text-mint border border-mint/30">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/10 text-mint border border-mint/25">
                           <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
                           {project.badge}
                         </span>
@@ -325,9 +330,9 @@ export default function ProjectsSection() {
               <div className="flex items-center gap-3">
                 {selectedProject.logo && (
                   <div
-                    className={`w-10 h-10 rounded-[4px] border border-line ${
-                      selectedProject.logoBg === "light" ? "bg-white" : "bg-surface-nested"
-                    } p-1 flex items-center justify-center shrink-0 overflow-hidden`}
+                    className={`w-10 h-10 rounded-[4px] border border-line ${getLogoBackdropClass(
+                      selectedProject.logoBg
+                    )} p-1 flex items-center justify-center shrink-0 overflow-hidden`}
                   >
                     <Image
                       src={selectedProject.logo}

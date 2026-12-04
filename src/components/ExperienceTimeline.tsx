@@ -151,7 +151,7 @@ export default function ExperienceTimeline() {
                   <div>
                     <div className="flex items-start gap-3.5 mb-2">
                       {cert.imageUrl && (
-                        <div className="w-12 h-12 rounded-[4px] border border-line bg-surface-nested p-1 flex items-center justify-center shrink-0">
+                        <div className="w-12 h-12 rounded-[4px] border border-line bg-white p-1 flex items-center justify-center shrink-0">
                           <Image
                             src={cert.imageUrl}
                             alt={cert.title}
@@ -204,7 +204,7 @@ export default function ExperienceTimeline() {
                         </p>
 
                         {cert.issueDate && (
-                          <p className="text-xs text-ink-muted/80 font-mono">
+                          <p className="text-xs text-ink-muted font-mono">
                             {cert.issueDate}
                           </p>
                         )}
@@ -212,7 +212,7 @@ export default function ExperienceTimeline() {
                     </div>
 
                     {cert.credentialId && (
-                      <p className="text-[11px] text-ink-muted/75 font-mono mt-2 break-all">
+                      <p className="text-[11px] text-ink-muted font-mono mt-2 break-all">
                         Credential ID: <span className="text-ink">{cert.credentialId}</span>
                       </p>
                     )}

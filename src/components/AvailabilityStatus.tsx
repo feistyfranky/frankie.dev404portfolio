@@ -28,7 +28,7 @@ export default function AvailabilityStatus({
 
   return (
     <div className="inline-flex items-start sm:items-center gap-2.5 rounded-[4px] border border-line bg-surface px-3 py-2 sm:py-1.5 font-mono text-xs tracking-wide text-ink-muted max-w-full">
-      {/* Live status indicator in Crisp Mint (#34D399) */}
+      {/* Live status indicator */}
       <span
         className="w-1.5 h-1.5 rounded-full bg-mint shrink-0 mt-[5px] sm:mt-0"
         aria-hidden="true"

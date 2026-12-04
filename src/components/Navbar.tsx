@@ -86,7 +86,7 @@ export default function Navbar() {
     <>
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-canvas/75 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-40 bg-ink/25 backdrop-blur-xs md:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
@@ -138,7 +138,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink bg-surface hover:bg-white/[0.04] border border-line-strong hover:border-accent hover:text-ink px-3.5 py-1.5 rounded-[4px] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink bg-surface hover:bg-surface-nested border border-line-strong hover:border-accent hover:text-ink px-3.5 py-1.5 rounded-[4px] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
             >
               <span>Get in Touch ↗</span>
             </a>
@@ -148,7 +148,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 text-ink rounded-[4px] border border-line-strong bg-surface hover:border-accent active:bg-white/[0.06] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent cursor-pointer"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 text-ink rounded-[4px] border border-line-strong bg-surface hover:border-accent active:bg-surface-nested transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent cursor-pointer"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
@@ -173,9 +173,9 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`min-h-[44px] flex items-center justify-between px-3.5 py-2.5 active:bg-white/[0.08] rounded-[4px] hover:bg-white/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
+                    className={`min-h-[44px] flex items-center justify-between px-3.5 py-2.5 active:bg-surface-nested rounded-[4px] hover:bg-surface-nested transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
                       isActive
-                        ? "text-accent bg-white/[0.04]"
+                        ? "text-accent bg-accent/[0.08]"
                         : "text-ink hover:text-ink"
                     }`}
                   >

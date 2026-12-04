@@ -18,8 +18,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#070A0F",
-  colorScheme: "dark",
+  themeColor: "#F8FAFC",
+  colorScheme: "light",
 };
 
 const siteUrl =
@@ -70,7 +70,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${jetbrainsMono.variable} dark scroll-smooth scroll-pt-20 md:scroll-pt-24`}
+      className={`${geistSans.variable} ${jetbrainsMono.variable} scroll-smooth scroll-pt-20 md:scroll-pt-24`}
     >
       <body className="min-h-dvh bg-canvas text-ink antialiased flex flex-col selection:bg-accent selection:text-canvas">
         {children}
