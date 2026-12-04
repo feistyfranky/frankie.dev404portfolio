@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { copyToClipboard } from "@/lib/clipboard";
-import AvailabilityStatus from "./AvailabilityStatus";
 import AuroraWave from "./AuroraWave";
 import SocialLinks from "./SocialLinks";
 
@@ -33,15 +32,6 @@ export default function Hero() {
           {/* Left Column (col-span-7) */}
           <div className="md:col-span-7 flex flex-col items-start text-left justify-between">
             <div className="w-full">
-              {/* Status + Copy Email Line */}
-              <div className="mb-6 sm:mb-8 md:mb-10">
-                <AvailabilityStatus
-                  email={PORTFOLIO_DATA.developer.email}
-                  location="Takoradi, Ghana"
-                  responseTime="24h"
-                />
-              </div>
-
               <h1 className="text-[32px] sm:text-4xl md:text-[54px] font-semibold tracking-tight leading-[1.08] md:leading-[1.05] text-ink mb-5 sm:mb-6 max-w-[16ch]">
                 {hero.headlinePrefix}{" "}
                 <span className="text-accent font-medium">
