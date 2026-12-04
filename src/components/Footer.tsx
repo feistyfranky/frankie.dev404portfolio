@@ -14,33 +14,33 @@ export default function Footer() {
   );
 
   return (
-    <footer className="border-t border-line bg-canvas pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12 relative z-10 font-mono">
+    <footer className="border-t border-border bg-bg pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12 relative z-10 font-mono">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-[4px] bg-surface border border-line-strong flex items-center justify-center font-bold text-xs text-accent">
+            <div className="w-8 h-8 rounded-md bg-surface border border-border flex items-center justify-center font-medium text-xs text-text">
               FK
             </div>
             <div>
-              <span className="text-sm font-semibold text-ink block font-sans">
+              <span className="text-sm font-semibold text-text block font-sans">
                 {PORTFOLIO_DATA.developer.name}
               </span>
-              <p className="text-xs text-ink-muted">
+              <p className="text-xs text-muted">
                 {PORTFOLIO_DATA.developer.role}
               </p>
             </div>
           </div>
 
           {/* Socials & Contact Links */}
-          <SocialLinks size="sm" />
+          <SocialLinks />
         </div>
 
-        <div className="mt-8 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between text-xs text-ink-muted gap-2 text-center sm:text-left">
+        <div className="mt-8 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between text-xs text-muted gap-2 text-center sm:text-left">
           <div>
             &copy; {currentYear} {PORTFOLIO_DATA.developer.name}. All rights reserved.
           </div>
-          <div className="text-ink-muted">
+          <div className="text-muted">
             Takoradi, Ghana • Open to Remote Worldwide
           </div>
         </div>

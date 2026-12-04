@@ -86,35 +86,35 @@ export default function Navbar() {
     <>
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-ink/25 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-40 bg-bg md:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      <header className="fixed top-0 left-0 right-0 z-50 bg-canvas/95 backdrop-blur-md border-b border-line pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3.5">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-bg border-b border-border pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3.5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Brand / Moniker */}
           <a
             href="#"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3 min-w-0 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+            className="flex items-center gap-3 min-w-0 rounded-md focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <div className="w-9 h-9 sm:w-8 sm:h-8 shrink-0 rounded-[4px] bg-surface border border-line-strong flex items-center justify-center font-mono font-bold text-xs text-ink hover:border-accent transition-colors duration-150">
+            <div className="w-9 h-9 sm:w-8 sm:h-8 shrink-0 rounded-md bg-surface border border-border flex items-center justify-center font-mono font-medium text-xs text-text hover:border-text transition-colors duration-150">
               FK
             </div>
             <div className="min-w-0">
-              <span className="font-semibold text-sm tracking-tight text-ink block leading-tight truncate">
+              <span className="font-semibold text-sm tracking-tight text-text block leading-tight truncate">
                 {PORTFOLIO_DATA.developer.name}
               </span>
-              <span className="text-[11px] text-ink-muted block font-mono font-normal truncate">
+              <span className="text-[11px] text-muted block font-mono font-normal truncate">
                 Software Engineer
               </span>
             </div>
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 border border-line rounded-[4px] bg-surface px-3 py-1 font-mono text-xs">
+          <nav className="hidden md:flex items-center gap-1 border border-border rounded-md bg-surface px-3 py-1 font-mono text-xs">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -122,10 +122,10 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`px-2.5 py-1 transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
+                  className={`px-2.5 py-1 rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent ${
                     isActive
-                      ? "text-accent font-medium"
-                      : "text-ink-muted hover:text-ink"
+                      ? "text-text font-medium underline decoration-accent underline-offset-4"
+                      : "text-muted hover:text-accent"
                   }`}
                 >
                   {link.label}
@@ -138,7 +138,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink bg-surface hover:bg-surface-nested border border-line-strong hover:border-accent hover:text-ink px-3.5 py-1.5 rounded-[4px] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-text bg-surface border border-border hover:border-text hover:text-accent px-3.5 py-1.5 rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>Get in Touch ↗</span>
             </a>
@@ -148,7 +148,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 text-ink rounded-[4px] border border-line-strong bg-surface hover:border-accent active:bg-surface-nested transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent cursor-pointer"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 text-text rounded-md border border-border bg-surface hover:border-text transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent cursor-pointer"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
@@ -162,7 +162,7 @@ export default function Navbar() {
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile Navigation"
-            className="md:hidden bg-surface border-t border-line mt-2.5 px-4 pt-3 pb-5 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain"
+            className="md:hidden bg-surface border-t border-border mt-2.5 px-4 pt-3 pb-5 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain"
           >
             <div className="flex flex-col gap-1.5 font-mono text-sm">
               {NAV_LINKS.map((link) => {
@@ -173,25 +173,25 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`min-h-[44px] flex items-center justify-between px-3.5 py-2.5 active:bg-surface-nested rounded-[4px] hover:bg-surface-nested transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
+                    className={`min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-md hover:bg-bg hover:text-accent transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent ${
                       isActive
-                        ? "text-accent bg-accent/[0.08]"
-                        : "text-ink hover:text-ink"
+                        ? "text-text font-medium bg-bg"
+                        : "text-text"
                     }`}
                   >
                     <span>{link.label}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+                      <span className="w-1.5 h-1.5 bg-accent" aria-hidden="true" />
                     )}
                   </a>
                 );
               })}
 
-              <div className="pt-3 border-t border-line mt-2">
+              <div className="pt-3 border-t border-border mt-2">
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full min-h-[44px] flex items-center justify-center py-3 px-4 text-sm font-semibold text-canvas bg-mint hover:bg-mint-hover active:opacity-90 rounded-[4px] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+                  className="w-full min-h-[44px] flex items-center justify-center py-3 px-4 text-sm font-medium text-surface bg-accent hover:bg-accent-hover rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   Get in Touch ↗
                 </a>

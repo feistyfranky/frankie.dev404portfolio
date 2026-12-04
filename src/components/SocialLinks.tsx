@@ -1,10 +1,10 @@
-import { Mail } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import {
   GithubIcon,
   LinkedinIcon,
   TwitterIcon,
   WhatsappIcon,
+  MailIcon,
 } from "./SocialIcons";
 
 const PLACEHOLDER_URLS = new Set([
@@ -22,16 +22,14 @@ function isValidProfileUrl(url: string | undefined): url is string {
 }
 
 export interface SocialLinksProps {
-  size?: "sm" | "md";
   includeEmail?: boolean;
 }
 
 /**
  * Renders configured developer social links (LinkedIn, GitHub, WhatsApp, and
- * optional direct mailto action).
+ * optional direct mailto action) using one consistent 20px icon set.
  */
 export default function SocialLinks({
-  size = "sm",
   includeEmail = true,
 }: SocialLinksProps) {
   const { socials, email } = PORTFOLIO_DATA.developer;
@@ -74,31 +72,24 @@ export default function SocialLinks({
           label: "Email",
           href: `mailto:${email}`,
           external: false,
-          Icon: Mail,
+          Icon: MailIcon,
         }
       : null,
   ].filter((item): item is NonNullable<typeof item> => item !== null);
 
-  const buttonClass =
-    size === "md"
-      ? "min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-[4px] bg-surface border border-line text-ink hover:text-accent hover:border-accent active:border-accent transition-all focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
-      : "w-11 h-11 sm:w-9 sm:h-9 rounded-[4px] border border-line bg-surface inline-flex items-center justify-center text-ink-muted hover:text-accent hover:border-accent active:border-accent transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent";
-
-  const iconClass = size === "md" ? "w-5 h-5" : "w-4 h-4";
-
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       {items.map(({ label, href, external, Icon }) => (
         <a
           key={label}
           href={href}
           target={external ? "_blank" : undefined}
           rel={external ? "noreferrer" : undefined}
-          className={buttonClass}
+          className="w-11 h-11 shrink-0 rounded-md border border-border bg-surface inline-flex items-center justify-center text-text hover:text-accent hover:border-text transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           aria-label={label}
           title={label}
         >
-          <Icon className={iconClass} />
+          <Icon className="w-5 h-5" />
         </a>
       ))}
     </div>

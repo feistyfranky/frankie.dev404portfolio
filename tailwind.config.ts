@@ -10,26 +10,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        bg: "var(--bg)",
+        surface: "var(--surface)",
+        border: "var(--border)",
+        text: "var(--text)",
+        muted: "var(--muted)",
         accent: "var(--accent)",
-        nightBlack: {
-          DEFAULT: "#F8FAFC",
-          surface: "#FFFFFF",
-          border: "#E2E8F0",
-        },
-        iceWhite: {
-          DEFAULT: "#0F172A",
-          light: "#0F172A",
-          muted: "#475569",
-        },
-        auroraGreen: {
-          DEFAULT: "#0369A1",
-          hover: "#0284C7",
-          glow: "#047857",
-        },
+        "accent-hover": "var(--accent-hover)",
+        "accent-soft": "var(--accent-soft)",
       },
       fontFamily: {
+        sans: [
+          "var(--font-ibm-plex-sans)",
+          "system-ui",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "sans-serif",
+        ],
         mono: [
-          "var(--font-jetbrains-mono)",
+          "var(--font-ibm-plex-mono)",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",

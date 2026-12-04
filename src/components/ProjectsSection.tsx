@@ -16,9 +16,9 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 function getLogoBackdropClass(logoBg?: Project["logoBg"]): string {
-  if (logoBg === "light") return "bg-white";
-  if (logoBg === "dark") return "bg-[#070A0F]";
-  return "bg-surface-nested";
+  if (logoBg === "light") return "bg-surface";
+  if (logoBg === "dark") return "bg-text";
+  return "bg-bg";
 }
 
 export default function ProjectsSection() {
@@ -49,17 +49,17 @@ export default function ProjectsSection() {
     activeCategory === "all" && filteredProjects.length === 3;
 
   return (
-    <section id="projects" className="py-14 sm:py-20 md:py-24 border-t border-line bg-canvas relative">
+    <section id="projects" className="py-14 sm:py-20 md:py-24 border-t border-border bg-bg relative">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
+          <span className="text-xs font-medium text-muted uppercase tracking-wide block mb-2 font-mono">
             Portfolio
           </span>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tracking-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-text tracking-tight">
             Featured Projects
           </h2>
-          <p className="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed">
+          <p className="text-sm sm:text-base text-muted mt-3 leading-relaxed">
             Real-world applications built for usability, performance, and business growth.
           </p>
         </div>
@@ -79,16 +79,16 @@ export default function ProjectsSection() {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`min-h-[40px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 rounded-[4px] text-xs border transition-colors cursor-pointer inline-flex items-center gap-2 ${
+                  className={`min-h-[40px] sm:min-h-[36px] px-3.5 py-2 sm:py-1.5 rounded-md text-xs border transition-colors cursor-pointer inline-flex items-center gap-2 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                     isSelected
-                      ? "bg-accent text-canvas border-accent font-semibold"
-                      : "bg-surface text-ink-muted border-line hover:border-line-strong hover:text-ink"
+                      ? "bg-text text-surface border-text font-medium"
+                      : "bg-surface text-muted border-border hover:border-text hover:text-text"
                   }`}
                 >
                   <span>{cat.label}</span>
                   <span
                     className={`text-[11px] ${
-                      isSelected ? "text-canvas/90" : "text-ink-muted"
+                      isSelected ? "text-surface" : "text-muted"
                     }`}
                   >
                     {cat.count}
@@ -112,7 +112,7 @@ export default function ProjectsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.08 }}
                 transition={{ duration: 0.35, delay: (idx % 2) * 0.06 }}
-                className={`rounded-[4px] border border-line bg-surface hover:border-line-strong p-4 sm:p-6 lg:p-7 flex flex-col justify-between transition-colors group ${
+                className={`rounded-lg border border-border bg-surface p-4 sm:p-6 lg:p-7 flex flex-col justify-between transition-colors ${
                   isFeatured ? "md:col-span-2 md:grid md:grid-cols-12 md:gap-7 md:items-center" : ""
                 }`}
               >
@@ -121,22 +121,22 @@ export default function ProjectsSection() {
                   <div className={isFeatured ? "md:col-span-6" : ""}>
                     {/* Header Badges (Mobile + Standard Cards) */}
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-4 font-mono md:hidden">
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
+                      <span className="text-xs font-normal px-2.5 py-0.5 rounded-md bg-transparent text-muted border border-border">
                         {project.categoryLabel}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/10 text-mint border border-mint/25">
-                        <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1.5 text-xs font-normal px-2.5 py-0.5 rounded-md bg-transparent text-text border border-border">
+                        <span className="w-1.5 h-1.5 bg-accent" aria-hidden="true" />
                         {project.badge}
                       </span>
                     </div>
 
                     {!isFeatured && (
                       <div className="hidden md:flex flex-wrap items-center justify-between gap-2 mb-4 font-mono">
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
+                        <span className="text-xs font-normal px-2.5 py-0.5 rounded-md bg-transparent text-muted border border-border">
                           {project.categoryLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/10 text-mint border border-mint/25">
-                          <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 text-xs font-normal px-2.5 py-0.5 rounded-md bg-transparent text-text border border-border">
+                          <span className="w-1.5 h-1.5 bg-accent" aria-hidden="true" />
                           {project.badge}
                         </span>
                       </div>
@@ -146,11 +146,11 @@ export default function ProjectsSection() {
                       type="button"
                       onClick={() => setSelectedProject(project)}
                       aria-label={`Inspect ${project.title} details`}
-                      className={`relative block w-full ${
+                      className={`group/img relative block w-full ${
                         isFeatured
                           ? "aspect-[16/10] md:aspect-[16/11]"
                           : "aspect-[16/10] md:h-48 md:aspect-auto"
-                      } mb-4 ${isFeatured ? "md:mb-0" : ""} rounded-[4px] overflow-hidden border border-line bg-surface-nested cursor-pointer text-left focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent`}
+                      } mb-4 ${isFeatured ? "md:mb-0" : ""} rounded-md overflow-hidden border border-border bg-bg cursor-pointer text-left focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
                     >
                       <Image
                         src={project.image}
@@ -161,7 +161,7 @@ export default function ProjectsSection() {
                             ? "(max-width: 767px) calc(100vw - 4rem), 480px"
                             : "(max-width: 767px) calc(100vw - 4rem), 450px"
                         }
-                        className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                        className="object-cover group-hover/img:scale-[1.03] transition-transform duration-500"
                       />
                     </button>
                   </div>
@@ -172,11 +172,11 @@ export default function ProjectsSection() {
                   <div>
                     {isFeatured && (
                       <div className="hidden md:flex flex-wrap items-center justify-between gap-2 mb-4 font-mono">
-                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink border border-line">
+                        <span className="text-xs font-normal px-2.5 py-0.5 rounded-md bg-transparent text-muted border border-border">
                           {project.categoryLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-[4px] bg-mint/10 text-mint border border-mint/25">
-                          <span className="w-1.5 h-1.5 rounded-full bg-mint" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1.5 text-xs font-normal px-2.5 py-0.5 rounded-md bg-transparent text-text border border-border">
+                          <span className="w-1.5 h-1.5 bg-accent" aria-hidden="true" />
                           {project.badge}
                         </span>
                       </div>
@@ -186,7 +186,7 @@ export default function ProjectsSection() {
                     <div className="flex items-center gap-3 mb-2.5">
                       {project.logo && (
                         <div
-                          className={`w-9 h-9 rounded-[4px] border border-line ${logoBackdrop} p-1 flex items-center justify-center shrink-0 overflow-hidden`}
+                          className={`w-9 h-9 rounded-md border border-border ${logoBackdrop} p-1 flex items-center justify-center shrink-0 overflow-hidden`}
                         >
                           <Image
                             src={project.logo}
@@ -198,23 +198,23 @@ export default function ProjectsSection() {
                         </div>
                       )}
                       <div className="min-w-0">
-                        <h3 className="text-lg sm:text-xl font-bold text-ink group-hover:text-accent transition-colors leading-snug">
+                        <h3 className="text-lg sm:text-xl font-semibold tracking-tight text-text leading-snug">
                           {project.title}
                         </h3>
                       </div>
                     </div>
 
-                    <p className="text-[13px] sm:text-sm text-ink-muted leading-relaxed mb-4">
+                    <p className="text-[13px] sm:text-sm text-muted leading-relaxed mb-4">
                       {project.description}
                     </p>
 
                     {/* Business Impact Box */}
-                    <div className="p-3.5 rounded-[4px] bg-surface-nested border border-line mb-4">
-                      <div className="text-xs font-semibold text-accent flex items-center gap-1.5 mb-1 font-mono">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
+                    <div className="p-3.5 rounded-md bg-bg border border-border mb-4">
+                      <div className="text-xs font-medium text-text flex items-center gap-1.5 mb-1 font-mono">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-muted shrink-0" />
                         <span>Real-World Impact</span>
                       </div>
-                      <p className="text-[13px] sm:text-xs text-ink/90 leading-relaxed">
+                      <p className="text-[13px] sm:text-xs text-muted leading-relaxed">
                         {project.impact}
                       </p>
                     </div>
@@ -222,17 +222,17 @@ export default function ProjectsSection() {
 
                   {/* Footer: Tags + Action Links */}
                   <div>
-                    <div className="flex flex-wrap gap-1.5 mb-4 pt-3 border-t border-line">
+                    <div className="flex flex-wrap gap-1.5 mb-4 pt-3 border-t border-border">
                       {project.tags.slice(0, 4).map((tag, tIdx) => (
                         <span
                           key={tIdx}
-                          className="text-xs px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink-muted border border-line font-mono"
+                          className="text-xs px-2.5 py-0.5 rounded-md bg-transparent text-muted border border-border font-mono"
                         >
                           {tag}
                         </span>
                       ))}
                       {project.tags.length > 4 && (
-                        <span className="text-xs px-2 py-0.5 rounded-[4px] bg-surface-nested text-ink-muted/80 border border-line font-mono">
+                        <span className="text-xs px-2 py-0.5 rounded-md bg-transparent text-muted border border-border font-mono">
                           +{project.tags.length - 4}
                         </span>
                       )}
@@ -244,20 +244,20 @@ export default function ProjectsSection() {
                           href={project.links.demo}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-2.5 sm:py-2 rounded-[4px] text-xs font-semibold text-canvas bg-mint hover:bg-mint-hover active:opacity-90 transition-colors whitespace-nowrap"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-4 py-2.5 sm:py-2 rounded-md text-xs font-mono font-medium text-surface bg-accent hover:bg-accent-hover transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           <span>Live Preview</span>
-                          <ExternalLink className="w-3.5 h-3.5 text-canvas" />
+                          <ExternalLink className="w-3.5 h-3.5" />
                         </a>
                       )}
 
                       <button
                         type="button"
                         onClick={() => setSelectedProject(project)}
-                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-mono font-medium text-ink hover:text-ink bg-surface-nested hover:border-accent active:border-accent border border-line-strong transition-colors whitespace-nowrap cursor-pointer"
+                        className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-md text-xs font-mono font-medium text-text bg-surface border border-border hover:border-text hover:text-accent transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                       >
                         <span>Case Study</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-accent" />
+                        <ArrowUpRight className="w-3.5 h-3.5" />
                       </button>
 
                       {project.links.github && (
@@ -265,7 +265,7 @@ export default function ProjectsSection() {
                           href={project.links.github}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-[4px] text-xs font-medium text-ink hover:text-ink bg-surface-nested hover:border-accent active:border-accent border border-line-strong transition-colors whitespace-nowrap"
+                          className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 min-h-[44px] sm:min-h-[38px] px-3.5 py-2.5 sm:py-2 rounded-md text-xs font-mono font-medium text-text bg-surface border border-border hover:border-text hover:text-accent transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                         >
                           <GithubIcon className="w-3.5 h-3.5" />
                           <span>Source Code</span>
@@ -292,7 +292,7 @@ export default function ProjectsSection() {
           footer={
             selectedProject && (
               <>
-                <span className="text-xs font-mono text-ink-muted">
+                <span className="text-xs font-mono text-muted">
                   {selectedProject.tagline}
                 </span>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -301,7 +301,7 @@ export default function ProjectsSection() {
                       href={selectedProject.links.demo}
                       target="_blank"
                       rel="noreferrer"
-                      className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-[4px] text-xs font-semibold text-canvas bg-mint hover:bg-mint-hover transition-colors"
+                      className="min-h-[40px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-md text-xs font-mono font-medium text-surface bg-accent hover:bg-accent-hover transition-colors focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <span>Visit Live Site</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -315,7 +315,7 @@ export default function ProjectsSection() {
           {selectedProject && (
             <div className="space-y-4">
               {selectedProject.image && (
-                <div className="relative w-full aspect-[16/9] rounded-[4px] overflow-hidden border border-line bg-surface-nested">
+                <div className="relative w-full aspect-[16/9] rounded-md overflow-hidden border border-border bg-bg">
                   <Image
                     src={selectedProject.image}
                     alt={selectedProject.title}
@@ -330,7 +330,7 @@ export default function ProjectsSection() {
               <div className="flex items-center gap-3">
                 {selectedProject.logo && (
                   <div
-                    className={`w-10 h-10 rounded-[4px] border border-line ${getLogoBackdropClass(
+                    className={`w-10 h-10 rounded-md border border-border ${getLogoBackdropClass(
                       selectedProject.logoBg
                     )} p-1 flex items-center justify-center shrink-0 overflow-hidden`}
                   >
@@ -343,33 +343,33 @@ export default function ProjectsSection() {
                     />
                   </div>
                 )}
-                <h3 className="text-xl sm:text-2xl font-bold text-ink">
+                <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-text">
                   {selectedProject.title}
                 </h3>
               </div>
 
-              <p className="text-sm text-ink-muted leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 {selectedProject.description}
               </p>
 
-              <div className="p-3.5 rounded-[4px] bg-surface-nested border border-line">
-                <div className="text-xs font-semibold text-accent flex items-center gap-1.5 mb-1 font-mono">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
+              <div className="p-3.5 rounded-md bg-bg border border-border">
+                <div className="text-xs font-medium text-text flex items-center gap-1.5 mb-1 font-mono">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-muted shrink-0" />
                   <span>Real-World Impact</span>
                 </div>
-                <p className="text-xs sm:text-sm text-ink leading-relaxed">
+                <p className="text-xs sm:text-sm text-muted leading-relaxed">
                   {selectedProject.impact}
                 </p>
               </div>
 
               <div>
-                <h4 className="text-xs font-mono uppercase tracking-wider text-ink-muted mb-2">
+                <h4 className="text-xs font-mono uppercase tracking-wide text-muted mb-2">
                   Key Capabilities & Architecture
                 </h4>
                 <div className="space-y-2">
                   {selectedProject.features.map((feat, fIdx) => (
-                    <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-ink">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
+                    <div key={fIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-text">
+                      <span className="w-1.5 h-1.5 bg-muted mt-2 flex-shrink-0" />
                       <span className="leading-relaxed">{feat}</span>
                     </div>
                   ))}
@@ -380,7 +380,7 @@ export default function ProjectsSection() {
                 {selectedProject.tags.map((tag, tIdx) => (
                   <span
                     key={tIdx}
-                    className="text-xs px-2.5 py-0.5 rounded-[4px] bg-surface-nested text-ink-muted border border-line font-mono"
+                    className="text-xs px-2.5 py-0.5 rounded-md bg-transparent text-muted border border-border font-mono"
                   >
                     {tag}
                   </span>
