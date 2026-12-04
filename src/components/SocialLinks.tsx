@@ -1,10 +1,10 @@
+import { Mail } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import {
   GithubIcon,
   LinkedinIcon,
   TwitterIcon,
   WhatsappIcon,
-  MailIcon,
 } from "./SocialIcons";
 
 const PLACEHOLDER_URLS = new Set([
@@ -22,33 +22,35 @@ function isValidProfileUrl(url: string | undefined): url is string {
 }
 
 export interface SocialLinksProps {
+  size?: "sm" | "md";
   includeEmail?: boolean;
 }
 
 /**
  * Renders configured developer social links (LinkedIn, GitHub, WhatsApp, and
- * optional direct mailto action) using one consistent 20px icon set.
+ * optional direct mailto action).
  */
 export default function SocialLinks({
+  size = "sm",
   includeEmail = true,
 }: SocialLinksProps) {
   const { socials, email } = PORTFOLIO_DATA.developer;
 
   const items = [
-    isValidProfileUrl(socials.github)
-      ? {
-          label: "GitHub",
-          href: socials.github,
-          external: true,
-          Icon: GithubIcon,
-        }
-      : null,
     isValidProfileUrl(socials.linkedin)
       ? {
           label: "LinkedIn",
           href: socials.linkedin,
           external: true,
           Icon: LinkedinIcon,
+        }
+      : null,
+    isValidProfileUrl(socials.github)
+      ? {
+          label: "GitHub",
+          href: socials.github,
+          external: true,
+          Icon: GithubIcon,
         }
       : null,
     isValidProfileUrl(socials.whatsapp)
@@ -72,24 +74,31 @@ export default function SocialLinks({
           label: "Email",
           href: `mailto:${email}`,
           external: false,
-          Icon: MailIcon,
+          Icon: Mail,
         }
       : null,
   ].filter((item): item is NonNullable<typeof item> => item !== null);
 
+  const buttonClass =
+    size === "md"
+      ? "min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-full bg-white/[0.04] border border-white/[0.08] text-ink hover:text-accent hover:border-accent/50 hover:bg-white/[0.07] active:border-accent transition-all focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+      : "w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-white/[0.08] bg-white/[0.04] inline-flex items-center justify-center text-ink-muted hover:text-accent hover:border-accent/50 hover:bg-white/[0.07] active:border-accent transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent";
+
+  const iconClass = size === "md" ? "w-5 h-5" : "w-4 h-4";
+
   return (
-    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <div className="flex items-center gap-3">
       {items.map(({ label, href, external, Icon }) => (
         <a
           key={label}
           href={href}
           target={external ? "_blank" : undefined}
           rel={external ? "noreferrer" : undefined}
-          className="inline-flex items-center gap-2 min-h-[44px] py-1 font-mono text-xs md:text-sm tracking-wide text-text hover:text-accent transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className={buttonClass}
           aria-label={label}
+          title={label}
         >
-          <Icon className="w-5 h-5 shrink-0" />
-          <span>{label}</span>
+          <Icon className={iconClass} />
         </a>
       ))}
     </div>

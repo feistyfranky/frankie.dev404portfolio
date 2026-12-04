@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const ibmPlexSans = IBM_Plex_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-sans",
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-plex-mono",
   display: "swap",
 });
 
@@ -20,8 +18,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FAF9F6",
-  colorScheme: "light",
+  themeColor: "#070A0F",
+  colorScheme: "dark",
 };
 
 const siteUrl =
@@ -72,9 +70,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} scroll-smooth scroll-pt-20 md:scroll-pt-24`}
+      className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} dark scroll-smooth scroll-pt-20 md:scroll-pt-24`}
     >
-      <body className="min-h-dvh bg-bg text-text font-sans antialiased flex flex-col selection:bg-accent selection:text-surface">
+      <body className="min-h-dvh bg-canvas text-ink font-sans antialiased flex flex-col selection:bg-accent selection:text-canvas">
         {children}
       </body>
     </html>

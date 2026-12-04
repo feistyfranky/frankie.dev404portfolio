@@ -61,21 +61,21 @@ export default function Modal({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-[60] bg-bg flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[60] bg-canvas/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className={`relative ${maxWidthClass} w-full max-h-[90dvh] flex flex-col bg-surface border border-border rounded-md p-4 sm:p-6 shadow-sm overflow-hidden`}
+        className={`relative ${maxWidthClass} w-full max-h-[90dvh] flex flex-col bg-surface border border-white/12 rounded-2xl p-4 sm:p-6 shadow-2xl overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-2 pb-2.5 sm:pb-3 border-b border-border mb-3 shrink-0">
-          <span className="text-xs font-mono text-muted uppercase tracking-wide truncate">
+        <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/[0.08] mb-3.5 shrink-0">
+          <span className="text-xs font-mono text-accent uppercase tracking-wider truncate">
             {headerLabel || title}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-text hover:text-accent rounded-md border border-transparent hover:border-border transition-colors duration-150 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent"
+            className="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center text-ink-muted hover:text-ink rounded-full hover:bg-white/[0.08] active:bg-white/[0.12] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />
@@ -87,7 +87,7 @@ export default function Modal({
         </div>
 
         {footer && (
-          <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="mt-3.5 pt-3.5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 shrink-0">
             {footer}
           </div>
         )}

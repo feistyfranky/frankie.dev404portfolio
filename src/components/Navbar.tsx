@@ -9,18 +9,16 @@ const NAV_LINKS = [
   { id: "about", label: "About", href: "#about" },
   { id: "services", label: "Services", href: "#services" },
   { id: "experience", label: "Experience", href: "#experience" },
-  { id: "contact", label: "Contact", href: "#contact" },
 ] as const;
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-  const [isDarkBand, setIsDarkBand] = useState(true);
 
   useEffect(() => {
-    const sections = NAV_LINKS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null
-    );
+    const sections = [...NAV_LINKS.map((item) => item.id), "contact"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
     if (sections.length === 0) return;
 
     const observer = new IntersectionObserver(
@@ -37,22 +35,7 @@ export default function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
 
-    const updateBand = () => {
-      const projectsEl = document.getElementById("projects");
-      const contactEl = document.getElementById("contact");
-      const probeY = 64;
-
-      if (contactEl && contactEl.getBoundingClientRect().top <= probeY) {
-        setIsDarkBand(true);
-      } else if (projectsEl && projectsEl.getBoundingClientRect().top <= probeY) {
-        setIsDarkBand(false);
-      } else {
-        setIsDarkBand(true);
-      }
-    };
-
     const handleScroll = () => {
-      updateBand();
       if (window.scrollY < 160) {
         setActiveSection("");
       } else if (
@@ -63,7 +46,6 @@ export default function Navbar() {
       }
     };
 
-    updateBand();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       observer.disconnect();
@@ -103,39 +85,35 @@ export default function Navbar() {
     <>
       {mobileMenuOpen && (
         <div
-          className={`${isDarkBand ? "band-dark" : ""} fixed inset-0 z-40 bg-bg md:hidden`}
+          className="fixed inset-0 z-40 bg-canvas/75 backdrop-blur-xs md:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      <header
-        className={`${
-          isDarkBand ? "band-dark" : ""
-        } fixed top-0 left-0 right-0 z-50 bg-bg text-text border-b border-border transition-colors duration-150 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3.5`}
-      >
+      <header className="fixed top-0 left-0 right-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-white/[0.07] pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3.5">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Brand / Moniker */}
           <a
             href="#"
             onClick={() => setMobileMenuOpen(false)}
-            className="flex items-center gap-3 min-w-0 rounded-md focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="flex items-center gap-3 min-w-0 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
           >
-            <div className="w-9 h-9 sm:w-8 sm:h-8 shrink-0 rounded-md bg-surface border border-border flex items-center justify-center font-mono font-medium text-xs text-text hover:border-text transition-colors duration-150">
+            <div className="w-9 h-9 sm:w-8 sm:h-8 shrink-0 rounded-xl bg-surface/90 border border-white/10 flex items-center justify-center font-mono font-bold text-xs text-ink hover:border-accent/60 transition-colors duration-150">
               FK
             </div>
             <div className="min-w-0">
-              <span className="font-semibold text-sm tracking-tight text-text block leading-tight truncate">
+              <span className="font-semibold text-sm tracking-tight text-ink block leading-tight truncate">
                 {PORTFOLIO_DATA.developer.name}
               </span>
-              <span className="text-[11px] text-muted block font-mono font-normal truncate">
+              <span className="text-[11px] text-ink-muted block font-mono font-normal truncate">
                 Software Engineer
               </span>
             </div>
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 border border-border rounded-md bg-surface px-3 py-1 font-mono text-xs">
+          <nav className="hidden md:flex items-center gap-1 text-[13px]">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -143,10 +121,10 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`px-2.5 py-1 rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent ${
+                  className={`px-3.5 py-1.5 rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
                     isActive
-                      ? "text-text font-medium underline decoration-accent underline-offset-4"
-                      : "text-muted hover:text-accent"
+                      ? "text-accent bg-accent/10 font-semibold"
+                      : "text-ink-muted hover:text-ink hover:bg-white/[0.05] font-medium"
                   }`}
                 >
                   {link.label}
@@ -159,7 +137,11 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <a
               href="#contact"
-              className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-text bg-surface border border-border hover:border-text hover:text-accent px-3.5 py-1.5 rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className={`inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold px-4 py-1.5 rounded-full border transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
+                activeSection === "contact"
+                  ? "text-accent bg-accent/10 border-accent/40"
+                  : "text-ink bg-white/[0.04] hover:bg-white/[0.08] border-white/12 hover:border-accent/60"
+              }`}
             >
               <span>Get in Touch ↗</span>
             </a>
@@ -169,7 +151,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0 text-text rounded-md border border-border bg-surface hover:border-text transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent cursor-pointer"
+            className="md:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center shrink-0 text-ink rounded-full hover:bg-white/[0.06] active:bg-white/[0.1] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent cursor-pointer"
             aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
@@ -183,9 +165,9 @@ export default function Navbar() {
           <nav
             id="mobile-nav-drawer"
             aria-label="Mobile Navigation"
-            className="md:hidden bg-surface border-t border-border mt-2.5 px-4 pt-3 pb-5 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain"
+            className="md:hidden bg-surface/95 border-t border-white/[0.07] mt-2.5 px-4 pt-3 pb-5 max-h-[calc(100dvh-4.5rem)] overflow-y-auto overscroll-contain"
           >
-            <div className="flex flex-col gap-1.5 font-mono text-sm">
+            <div className="flex flex-col gap-1 text-sm font-medium">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -194,27 +176,25 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`min-h-[44px] flex items-center justify-between px-3.5 py-2.5 rounded-md hover:bg-bg hover:text-accent transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-accent ${
+                    className={`min-h-[44px] flex items-center justify-between px-4 py-2.5 active:bg-white/[0.08] rounded-xl hover:bg-white/[0.04] transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent ${
                       isActive
-                        ? "text-text font-medium bg-bg"
-                        : "text-text"
+                        ? "text-accent bg-accent/10"
+                        : "text-ink hover:text-ink"
                     }`}
                   >
                     <span>{link.label}</span>
                     {isActive && (
-                      <span className="w-1.5 h-1.5 bg-accent" aria-hidden="true" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                     )}
                   </a>
                 );
               })}
 
-              <div className="pt-3 border-t border-border mt-2">
+              <div className="pt-3 border-t border-white/[0.07] mt-2">
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`w-full min-h-[44px] flex items-center justify-center py-3 px-4 text-sm font-semibold ${
-                    isDarkBand ? "text-[#0E0F11]" : "text-surface"
-                  } bg-accent hover:bg-accent-hover rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
+                  className="w-full min-h-[44px] flex items-center justify-center py-3 px-5 text-sm font-semibold text-canvas bg-mint hover:bg-mint-hover active:opacity-90 rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
                 >
                   Get in Touch ↗
                 </a>

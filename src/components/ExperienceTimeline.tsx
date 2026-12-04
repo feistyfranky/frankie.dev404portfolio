@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import { Calendar, MapPin, GraduationCap, Award, ExternalLink } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import Modal from "./Modal";
 
@@ -14,138 +15,235 @@ interface PreviewCertificate {
 
 export default function ExperienceTimeline() {
   const [previewCert, setPreviewCert] = useState<PreviewCertificate | null>(null);
+  const [expandedCerts, setExpandedCerts] = useState<Record<string, boolean>>({});
+
+  const toggleCertDescription = (id: string) => {
+    setExpandedCerts((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
-    <section id="experience" className="py-16 md:py-24 border-t border-border bg-bg">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
-          04 / Experience
-        </p>
-        <h2 className="border-t-2 border-text pt-6 text-3xl md:text-5xl font-semibold text-text tracking-tight leading-[1.05] mb-10">
-          Work Experience
-        </h2>
+    <section id="experience" className="py-14 sm:py-20 md:py-24 border-t border-white/[0.06] bg-canvas relative">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
+            Career History
+          </span>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tracking-tight">
+            Work Experience
+          </h2>
+          <p className="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed">
+            A track record of delivering high-impact projects on time and scaling web applications.
+          </p>
+        </div>
 
-        {/* Roles List */}
-        <div className="divide-y divide-border">
-          {PORTFOLIO_DATA.experience.map((exp) => (
-            <div
-              key={`${exp.company}-${exp.period}`}
-              className="py-6 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-8"
+        {/* Experience Timeline */}
+        <div className="space-y-5 sm:space-y-6">
+          {PORTFOLIO_DATA.experience.map((exp, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.08 }}
+              transition={{ duration: 0.35, delay: Math.min(idx, 2) * 0.06 }}
+              className="p-5 sm:p-6 lg:p-7 rounded-2xl border border-white/[0.08] bg-surface/85 hover:border-white/[0.16] transition-colors"
             >
-              <div className="md:col-span-1 font-mono text-xs md:text-sm tracking-wide text-muted space-y-1">
-                <div>{exp.period}</div>
-                <div>{exp.location}</div>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
+                <div className="min-w-0">
+                  <h3 className="text-lg sm:text-xl font-bold text-ink">
+                    {exp.role}
+                  </h3>
+                  <div className="text-sm font-medium text-accent flex flex-wrap items-center gap-x-2 gap-y-1 mt-1">
+                    <span>{exp.company}</span>
+                    <span className="hidden sm:inline text-ink-muted" aria-hidden="true">•</span>
+                    <span className="text-xs text-ink-muted inline-flex items-center gap-1 font-mono">
+                      <MapPin className="w-3 h-3 shrink-0" />
+                      {exp.location}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5 text-[11px] text-ink bg-white/[0.04] px-3 py-1 rounded-full border border-white/[0.08] w-fit shrink-0 font-mono">
+                  <Calendar className="w-3.5 h-3.5 text-accent shrink-0" />
+                  <span>{exp.period}</span>
+                </div>
               </div>
 
-              <div className="md:col-span-3">
-                <h3 className="text-lg font-semibold tracking-tight text-text">
-                  {exp.role}
-                </h3>
-                <p className="text-sm font-medium text-text mt-0.5 mb-3">
-                  {exp.company}
-                </p>
-
-                {exp.description && (
-                  <p className="text-base text-text leading-relaxed mb-3">
-                    {exp.description}
-                  </p>
-                )}
-
-                <ul className="space-y-1.5 mb-4">
-                  {exp.achievements.map((ach, aIdx) => (
-                    <li
-                      key={aIdx}
-                      className="flex items-start gap-3 text-base text-text leading-relaxed"
-                    >
-                      <span
-                        className="w-3 h-[2px] bg-accent mt-[12px] shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{ach}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <p className="font-mono text-xs md:text-sm tracking-wide text-muted">
-                  {exp.techStack.join(", ")}
-                </p>
-              </div>
-            </div>
-          ))}
-
-          {/* Education Row */}
-          <div className="py-6 last:pb-0 grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-8">
-            <div className="md:col-span-1 font-mono text-xs md:text-sm tracking-wide text-muted">
-              Education · BSc IT Degree
-            </div>
-
-            <div className="md:col-span-3">
-              <h3 className="text-lg font-semibold tracking-tight text-text">
-                {PORTFOLIO_DATA.education.degree}
-              </h3>
-              <p className="text-sm font-medium text-text mt-0.5 mb-2">
-                {PORTFOLIO_DATA.education.school}
-                {PORTFOLIO_DATA.education.period ? ` · ${PORTFOLIO_DATA.education.period}` : ""}
-              </p>
-              {PORTFOLIO_DATA.education.description && (
-                <p className="text-base text-text leading-relaxed">
-                  {PORTFOLIO_DATA.education.description}
+              {exp.description && (
+                <p className="text-[13px] sm:text-sm text-ink-muted leading-relaxed mb-4">
+                  {exp.description}
                 </p>
               )}
+
+              {/* Achievements */}
+              <div className="space-y-2 mb-4">
+                {exp.achievements.map((ach, aIdx) => (
+                  <div key={aIdx} className="flex items-start gap-2.5 text-[13px] sm:text-xs text-ink">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent mt-1.5 flex-shrink-0" />
+                    <span className="leading-relaxed">{ach}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Skills Tags */}
+              <div className="flex flex-wrap gap-1.5 pt-3.5 border-t border-white/[0.07]">
+                {exp.techStack.map((tech, tIdx) => (
+                  <span
+                    key={tIdx}
+                    className="text-[11px] px-3 py-1 rounded-full bg-white/[0.05] text-ink-muted font-mono"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Education Box */}
+        <div className="mt-6 sm:mt-8">
+          <div className="p-5 sm:p-6 rounded-2xl border border-white/[0.08] bg-surface/85 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent flex-shrink-0">
+                <GraduationCap className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h4 className="text-base font-bold text-ink">
+                  {PORTFOLIO_DATA.education.degree}
+                </h4>
+                <p className="text-sm text-accent font-medium mt-0.5">
+                  {PORTFOLIO_DATA.education.school}
+                  {PORTFOLIO_DATA.education.period ? ` • ${PORTFOLIO_DATA.education.period}` : ""}
+                </p>
+                {PORTFOLIO_DATA.education.description && (
+                  <p className="text-[13px] sm:text-xs text-ink-muted mt-1 leading-relaxed">
+                    {PORTFOLIO_DATA.education.description}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            <div className="text-[11px] text-ink bg-white/[0.04] px-3.5 py-1.5 rounded-full border border-white/[0.08] font-mono shrink-0">
+              BSc IT Degree
             </div>
           </div>
         </div>
 
         {/* Licenses & Certifications */}
         {PORTFOLIO_DATA.certifications && PORTFOLIO_DATA.certifications.length > 0 && (
-          <div className="mt-16 md:mt-20">
-            <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
-              05 / Credentials
-            </p>
-            <h3 className="border-t-2 border-text pt-6 text-3xl md:text-5xl font-semibold text-text tracking-tight leading-[1.05] mb-10">
-              Licenses &amp; Certifications
-            </h3>
+          <div className="mt-12 sm:mt-14">
+            <div className="flex flex-wrap items-end justify-between gap-2 mb-6">
+              <div>
+                <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-1 font-mono">
+                  Credentials
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-ink tracking-tight flex items-center gap-2">
+                  <Award className="w-5 h-5 text-accent shrink-0" />
+                  <span>Licenses & Certifications</span>
+                </h3>
+              </div>
+              <span className="text-xs font-mono text-ink-muted">
+                {PORTFOLIO_DATA.certifications.length} Credentials
+              </span>
+            </div>
 
-            <div className="divide-y divide-border">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {PORTFOLIO_DATA.certifications.map((cert) => (
                 <div
                   key={cert.id}
-                  className="py-6 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6"
+                  className="p-5 sm:p-6 rounded-2xl border border-white/[0.08] bg-surface/85 hover:border-white/[0.16] transition-colors flex flex-col justify-between group"
                 >
-                  <div className="min-w-0">
-                    <div className="text-lg font-semibold tracking-tight text-text">
-                      {cert.title}
-                    </div>
-                    <div className="font-mono text-xs md:text-sm tracking-wide text-muted mt-0.5">
-                      {cert.issuer}
-                      {cert.issueDate ? ` · ${cert.issueDate}` : ""}
-                    </div>
-                  </div>
+                  <div>
+                    <div className="flex items-start gap-3.5 mb-2">
+                      {cert.imageUrl && (
+                        <div className="w-12 h-12 rounded-xl border border-white/[0.08] bg-surface-nested/80 p-1.5 flex items-center justify-center shrink-0">
+                          <Image
+                            src={cert.imageUrl}
+                            alt={cert.title}
+                            width={44}
+                            height={44}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-1.5">
+                          <h4 className="text-sm font-semibold text-ink group-hover:text-accent transition-colors leading-snug">
+                            {cert.title}
+                          </h4>
+                          {cert.certificateImage ? (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPreviewCert({
+                                  image: cert.certificateImage!,
+                                  title: cert.title,
+                                  issuer: cert.issuer,
+                                })
+                              }
+                              className="inline-flex items-center justify-center gap-1.5 text-[11px] font-mono text-accent hover:underline shrink-0 w-fit min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-0.5 rounded-full border border-accent/30 hover:border-accent active:bg-accent/10 bg-accent/5 transition-colors cursor-pointer"
+                            >
+                              <span>View certificate</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </button>
+                          ) : cert.url && cert.url.trim() !== "" ? (
+                            <a
+                              href={cert.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center justify-center gap-1.5 text-[11px] font-mono text-accent hover:underline shrink-0 w-fit min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-0.5 rounded-full border border-accent/30 hover:border-accent active:bg-accent/10 bg-accent/5 transition-colors"
+                            >
+                              <span>Show credential</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          ) : (
+                            <span className="inline-flex items-center gap-1 text-[11px] font-mono text-ink-muted shrink-0 w-fit px-3 py-0.5 rounded-full border border-white/[0.08] bg-white/[0.04]">
+                              <span>Show credential</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </span>
+                          )}
+                        </div>
 
-                  {cert.certificateImage ? (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setPreviewCert({
-                          image: cert.certificateImage!,
-                          title: cert.title,
-                          issuer: cert.issuer,
-                        })
-                      }
-                      className="font-mono text-xs md:text-sm tracking-wide text-text underline underline-offset-4 hover:text-accent transition-colors duration-150 shrink-0 w-fit cursor-pointer focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
-                    >
-                      View ↗
-                    </button>
-                  ) : cert.url && cert.url.trim() !== "" ? (
-                    <a
-                      href={cert.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="font-mono text-xs md:text-sm tracking-wide text-text underline underline-offset-4 hover:text-accent transition-colors duration-150 shrink-0 w-fit focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
-                    >
-                      View ↗
-                    </a>
-                  ) : null}
+                        <p className="text-xs text-ink-muted mb-1">
+                          {cert.issuer}
+                        </p>
+
+                        {cert.issueDate && (
+                          <p className="text-xs text-ink-muted/80 font-mono">
+                            {cert.issueDate}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {cert.credentialId && (
+                      <p className="text-[11px] text-ink-muted/75 font-mono mt-2 break-all">
+                        Credential ID: <span className="text-ink">{cert.credentialId}</span>
+                      </p>
+                    )}
+
+                    {cert.description && (
+                      <div className="mt-3 border-t border-white/[0.07] pt-3">
+                        <p
+                          className={`text-[13px] sm:text-xs text-ink-muted leading-relaxed ${
+                            expandedCerts[cert.id] ? "" : "line-clamp-2"
+                          }`}
+                        >
+                          {cert.description}
+                        </p>
+                        {cert.description.length > 130 && (
+                          <button
+                            type="button"
+                            onClick={() => toggleCertDescription(cert.id)}
+                            aria-expanded={Boolean(expandedCerts[cert.id])}
+                            className="mt-1.5 text-[11px] font-medium text-accent hover:underline cursor-pointer"
+                          >
+                            {expandedCerts[cert.id] ? "Show less" : "Read more"}
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -161,14 +259,14 @@ export default function ExperienceTimeline() {
           footer={
             previewCert && (
               <>
-                <span className="text-xs font-mono text-muted">
+                <span className="text-xs text-ink-muted">
                   {previewCert.issuer} · {previewCert.title}
                 </span>
                 <a
                   href={previewCert.image}
                   target="_blank"
                   rel="noreferrer"
-                  className="min-h-[40px] sm:min-h-0 px-1 -mx-1 text-xs font-mono text-text underline underline-offset-4 hover:text-accent transition-colors duration-150 inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
+                  className="min-h-[40px] sm:min-h-0 px-1 -mx-1 text-xs font-medium text-accent hover:underline inline-flex items-center gap-1.5"
                 >
                   <span>Open raw image</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -178,7 +276,7 @@ export default function ExperienceTimeline() {
           }
         >
           {previewCert && (
-            <div className="relative w-full aspect-[701/494] max-h-[65dvh] overflow-hidden rounded-md border border-border bg-surface">
+            <div className="relative w-full aspect-[701/494] max-h-[65dvh] overflow-hidden rounded-xl border border-white/[0.08] bg-white">
               <Image
                 src={previewCert.image}
                 alt={previewCert.title}

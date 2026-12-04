@@ -9,10 +9,10 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-dvh overflow-x-clip bg-bg text-text selection:bg-accent selection:text-surface">
+    <div className="relative min-h-dvh overflow-x-clip bg-canvas text-ink selection:bg-accent selection:text-canvas">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-accent focus:text-surface focus:font-mono focus:text-xs focus:font-medium focus-visible:outline-2 focus-visible:outline-accent"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-accent focus:text-canvas focus:text-xs focus:font-semibold"
       >
         Skip to main content
       </a>
@@ -20,7 +20,7 @@ export default function Home() {
       {/* Header & Navigation */}
       <Navbar />
 
-      <main id="main-content" className="relative bg-bg">
+      <main id="main-content" className="relative bg-canvas">
         {/* Hero Section */}
         <Hero />
 
@@ -36,7 +36,7 @@ export default function Home() {
         {/* Career Experience & Education */}
         <ExperienceTimeline />
 
-        {/* Contact Form */}
+        {/* Contact Form & Availability */}
         <ContactSection />
       </main>
 

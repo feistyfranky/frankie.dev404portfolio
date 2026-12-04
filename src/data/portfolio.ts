@@ -48,13 +48,13 @@ export const PORTFOLIO_DATA = {
     statusText: "Available for full-time roles & freelance projects",
     location: "Takoradi, Ghana • Open to Remote Worldwide",
     email: "frankie.dev404@gmail.com",
-    tagline: "Software engineer in Takoradi building e-commerce and education platforms.",
+    tagline: "I build fast, reliable, and user-friendly digital products that help businesses grow.",
     hero: {
-      headlinePrefix: "Software engineer in Takoradi building",
-      headlineAccent: "e-commerce",
-      headlineSuffix: "and education platforms.",
+      headlinePrefix: "I build fast, reliable web apps for",
+      headlineAccent: "growing",
+      headlineSuffix: "businesses.",
       subtitle:
-        "Full-stack software engineer crafting responsive storefronts, CSR scholarship portals, and educational platforms with Next.js, React, and TypeScript.",
+        "Full-stack software engineer crafting responsive e-commerce storefronts, CSR scholarship portals, and educational platforms with Next.js, React, and TypeScript.",
       currently: {
         focus: "Designing & shipping production web apps",
         stack: "Next.js, React, TypeScript, Tailwind CSS",
@@ -62,10 +62,10 @@ export const PORTFOLIO_DATA = {
         basedIn: "Takoradi, Ghana (GMT)",
       },
     },
-    shortBio: "Hi, I'm Frank. I'm a software engineer in Takoradi building web applications with clean code and practical design.",
+    shortBio: "Hi, I'm Frank. I'm a software engineer focused on building fast, clean, and reliable web platforms—from e-commerce storefronts to educational and scholarship portals.",
     aboutParagraphs: [
-      "I build web applications from concept through deployment — combining clear interfaces in React and Next.js with reliable backend APIs and relational databases.",
-      "My focus is straightforward: write maintainable code, communicate clearly, and design around the people using the product every day — whether an online store, an academic scholarship portal, or a learning platform."
+      "I design and engineer modern web applications from the ground up, focusing on responsive interfaces, dependable backend integrations, and clean architecture that scales cleanly for growing organizations.",
+      "Across internships at AmaliTech, the Sekondi Takoradi Chamber of Commerce (STCCI), and Ghana Port & Harbors Authority, I've shipped live platforms spanning e-commerce, STEM education, and CSR scholar portals serving over 115 coastal communities."
     ],
     socials: {
       linkedin: "https://www.linkedin.com/in/kodi-frank-3a4b6b285/",
@@ -74,25 +74,25 @@ export const PORTFOLIO_DATA = {
       twitter: "",
     },
     highlights: [
-      { label: "Location", value: "Takoradi", detail: "Ghana · Open to remote" },
-      { label: "Focus", value: "Full-Stack", detail: "Web apps & portals" },
-      { label: "Stack", value: "Next.js", detail: "React, TypeScript, SQL" },
-      { label: "Replies", value: "< 24h", detail: "Direct communication" }
+      { label: "Live Platforms", value: "3+ Shipped", detail: "E-commerce, STEM & scholar portals" },
+      { label: "Community Reach", value: "115+ Towns", detail: "Coastal youth supported via TSA" },
+      { label: "Credentials", value: "6 Verified", detail: "AWS Cloud, IBM & AmaliTech" },
+      { label: "Response", value: "< 24 Hours", detail: "Fast, clear communication" }
     ],
     services: [
       {
         title: "Frontend & Web Design",
-        description: "Responsive web interfaces built for fast load times across phones, tablets, and desktops.",
+        description: "Responsive, pixel-perfect web interfaces that load fast, work across all devices, and provide smooth user experiences.",
         skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Responsive Design", "Accessibility"]
       },
       {
         title: "Backend & Databases",
-        description: "Reliable backend services, user authentication, and database structures designed to grow with your team.",
+        description: "Secure, reliable backend services, authentication systems, and database structures that scale with your users.",
         skills: ["Node.js", "Python", "REST APIs", "PostgreSQL", "Database Design", "User Authentication"]
       },
       {
         title: "Full Product Delivery",
-        description: "From setup to launch, including hosting, testing, updates, and ongoing maintenance.",
+        description: "From concept to deployment. I handle hosting, testing, continuous updates, and maintenance so you can focus on your business.",
         skills: ["Cloud Hosting", "Vercel / AWS", "Git & GitHub", "Performance Optimization", "SEO Basics"]
       }
     ]
@@ -128,12 +128,12 @@ export const PORTFOLIO_DATA = {
       categoryLabel: "Automotive E-Commerce",
       badge: "Live Storefront",
       tagline: "E-commerce platform for automotive parts, maintenance, and car care products.",
-      description: "Duchesse Autocare is an e-commerce platform designed for automotive parts and car care products. The site features a clear layout with a Daily Essentials section showcasing motor oils, filters, and batteries in uniform product cards.",
-      impact: "Gives vehicle owners and mechanics a clear storefront to browse, compare, and order verified automotive essentials online.",
+      description: "Duchesse Autocare is an e-commerce platform designed for automotive parts and car care products. The site features a user-friendly layout with a 'Daily Essentials' section, showcasing products like motor oils, filters, and batteries in well-organized, consistent cards.",
+      impact: "Provides vehicle owners and mechanics with a streamlined shopping experience to browse, compare, and order verified automotive essentials online.",
       features: [
         "Curated 'Daily Essentials' catalog with structured cards for motor oils, filters, and batteries",
-        "Mobile-first storefront designed for straightforward product discovery",
-        "Single-page application powered by an API-driven backend with product checkout"
+        "Mobile-first responsive storefront engineered for intuitive product discovery",
+        "Modern SPA architecture powered by an API-driven backend with secure product checkout"
       ],
       tags: ["SPA Architecture", "Vue.js / Vite", "REST APIs", "Responsive E-Commerce", "UI/UX Design"],
       image: "/duchess-storefront.png",
@@ -173,10 +173,10 @@ export const PORTFOLIO_DATA = {
       role: "UI/UX Intern",
       company: "AmaliTech",
       location: "Takoradi",
-      description: "Completed intensive training and moved into hands-on agricultural e-commerce platform design and delivery.",
+      description: "Completed intensive training and transitioned into hands-on agricultural e-commerce platform design and delivery.",
       achievements: [
-        "Completed web development and UI/UX training, building skills in React, component libraries, and IT support workflows.",
-        "Designed and launched an agricultural e-commerce platform to organize online produce listings and orders."
+        "Completed an intensive web development and UI/UX training phase, rapidly mastering React, modern component libraries, and IT support protocols.",
+        "Transitioned into hands-on project execution, designing and launching an agricultural e-commerce platform to streamline the digital marketplace for farm produce."
       ],
       techStack: ["React", "UI/UX Design", "Component Libraries", "E-Commerce", "Web Development"]
     },
@@ -185,12 +185,12 @@ export const PORTFOLIO_DATA = {
       role: "IT Intern",
       company: "Sekondi Takoradi Chamber of Commerce",
       location: "Takoradi",
-      description: "Managed daily IT operations and built educational LMS portals and e-commerce platforms.",
+      description: "Spearheaded daily IT operations and engineered educational LMS portals and e-commerce platforms.",
       achievements: [
-        "Ran daily IT operations and provided technical support, resolving system issues across teams.",
-        "Built and deployed an educational Learning Management System (LMS) to organize digital workflows for teachers.",
-        "Built a digital scholar enrollment portal to manage student records.",
-        "Designed and launched a working e-commerce website."
+        "Spearheaded daily IT operations and provided technical support, resolving system issues to ensure smooth workflows.",
+        "Developed and deployed an educational Learning Management System (LMS) to streamline digital workflows for teachers.",
+        "Built a digital scholar enrollment portal to streamline student data management.",
+        "Designed and launched a fully functional e-commerce website."
       ],
       techStack: ["LMS Systems", "Student Portals", "E-Commerce", "Web Applications", "IT Operations"]
     },
