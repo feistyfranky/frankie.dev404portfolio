@@ -15,6 +15,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
+  const [isDarkBand, setIsDarkBand] = useState(true);
 
   useEffect(() => {
     const sections = NAV_LINKS.map((item) => document.getElementById(item.id)).filter(
@@ -36,7 +37,22 @@ export default function Navbar() {
 
     sections.forEach((section) => observer.observe(section));
 
+    const updateBand = () => {
+      const projectsEl = document.getElementById("projects");
+      const contactEl = document.getElementById("contact");
+      const probeY = 64;
+
+      if (contactEl && contactEl.getBoundingClientRect().top <= probeY) {
+        setIsDarkBand(true);
+      } else if (projectsEl && projectsEl.getBoundingClientRect().top <= probeY) {
+        setIsDarkBand(false);
+      } else {
+        setIsDarkBand(true);
+      }
+    };
+
     const handleScroll = () => {
+      updateBand();
       if (window.scrollY < 160) {
         setActiveSection("");
       } else if (
@@ -47,6 +63,7 @@ export default function Navbar() {
       }
     };
 
+    updateBand();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
       observer.disconnect();
@@ -86,13 +103,17 @@ export default function Navbar() {
     <>
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-bg md:hidden"
+          className={`${isDarkBand ? "band-dark" : ""} fixed inset-0 z-40 bg-bg md:hidden`}
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
       )}
 
-      <header className="fixed top-0 left-0 right-0 z-50 bg-bg border-b border-border pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3.5">
+      <header
+        className={`${
+          isDarkBand ? "band-dark" : ""
+        } fixed top-0 left-0 right-0 z-50 bg-bg text-text border-b border-border transition-colors duration-150 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 sm:py-3.5`}
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Brand / Moniker */}
           <a
@@ -191,7 +212,9 @@ export default function Navbar() {
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full min-h-[44px] flex items-center justify-center py-3 px-4 text-sm font-medium text-surface bg-accent hover:bg-accent-hover rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className={`w-full min-h-[44px] flex items-center justify-center py-3 px-4 text-sm font-semibold ${
+                    isDarkBand ? "text-[#0E0F11]" : "text-surface"
+                  } bg-accent hover:bg-accent-hover rounded-md transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent`}
                 >
                   Get in Touch ↗
                 </a>

@@ -5,10 +5,21 @@
   --surface: #FFFFFF;
   --border: #E7E5DF;
   --text: #16181D;
-  --muted: #5F6672;
+  --muted: #4B5260;
   --accent: #0F6B4F;
   --accent-hover: #0B5640;
   --accent-soft: #E6F2EC;
+}
+
+.band-dark {
+  --bg: #14110F;
+  --surface: #1C1815;
+  --border: #2A2623;
+  --text: #EDE8DF;
+  --muted: #A7A097;
+  --accent: #3FB68B;
+  --accent-hover: #35A079;
+  --accent-soft: #1D2E27;
 }
 
 @theme inline {

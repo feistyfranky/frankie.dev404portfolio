@@ -35,20 +35,20 @@ export default function SocialLinks({
   const { socials, email } = PORTFOLIO_DATA.developer;
 
   const items = [
-    isValidProfileUrl(socials.linkedin)
-      ? {
-          label: "LinkedIn",
-          href: socials.linkedin,
-          external: true,
-          Icon: LinkedinIcon,
-        }
-      : null,
     isValidProfileUrl(socials.github)
       ? {
           label: "GitHub",
           href: socials.github,
           external: true,
           Icon: GithubIcon,
+        }
+      : null,
+    isValidProfileUrl(socials.linkedin)
+      ? {
+          label: "LinkedIn",
+          href: socials.linkedin,
+          external: true,
+          Icon: LinkedinIcon,
         }
       : null,
     isValidProfileUrl(socials.whatsapp)
@@ -78,18 +78,18 @@ export default function SocialLinks({
   ].filter((item): item is NonNullable<typeof item> => item !== null);
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
       {items.map(({ label, href, external, Icon }) => (
         <a
           key={label}
           href={href}
           target={external ? "_blank" : undefined}
           rel={external ? "noreferrer" : undefined}
-          className="w-11 h-11 shrink-0 rounded-md border border-border bg-surface inline-flex items-center justify-center text-text hover:text-accent hover:border-text transition-colors duration-150 focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex items-center gap-2 min-h-[44px] py-1 font-mono text-xs md:text-sm tracking-wide text-text hover:text-accent transition-colors duration-150 rounded-md focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           aria-label={label}
-          title={label}
         >
-          <Icon className="w-5 h-5" />
+          <Icon className="w-5 h-5 shrink-0" />
+          <span>{label}</span>
         </a>
       ))}
     </div>

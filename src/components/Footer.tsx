@@ -14,7 +14,7 @@ export default function Footer() {
   );
 
   return (
-    <footer className="border-t border-border bg-bg pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12 relative z-10 font-mono">
+    <footer className="band-dark border-t border-border bg-bg text-text pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:py-12 relative z-10 font-mono">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Brand */}

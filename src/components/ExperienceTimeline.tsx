@@ -16,25 +16,28 @@ export default function ExperienceTimeline() {
   const [previewCert, setPreviewCert] = useState<PreviewCertificate | null>(null);
 
   return (
-    <section id="experience" className="py-20 md:py-28 border-t border-border bg-bg">
+    <section id="experience" className="py-16 md:py-24 border-t border-border bg-bg">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <h2 className="text-2xl md:text-3xl font-semibold text-text tracking-tight mb-10">
+        <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
+          04 / Experience
+        </p>
+        <h2 className="border-t-2 border-text pt-6 text-3xl md:text-5xl font-semibold text-text tracking-tight leading-[1.05] mb-10">
           Work Experience
         </h2>
 
         {/* Roles List */}
-        <div className="divide-y divide-border border-y border-border">
+        <div className="divide-y divide-border">
           {PORTFOLIO_DATA.experience.map((exp) => (
             <div
               key={`${exp.company}-${exp.period}`}
-              className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8"
+              className="py-6 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-8"
             >
-              <div className="md:col-span-4 font-mono text-xs sm:text-sm text-muted space-y-1">
+              <div className="md:col-span-1 font-mono text-xs md:text-sm tracking-wide text-muted space-y-1">
                 <div>{exp.period}</div>
                 <div>{exp.location}</div>
               </div>
 
-              <div className="md:col-span-8">
+              <div className="md:col-span-3">
                 <h3 className="text-lg font-semibold tracking-tight text-text">
                   {exp.role}
                 </h3>
@@ -43,7 +46,7 @@ export default function ExperienceTimeline() {
                 </p>
 
                 {exp.description && (
-                  <p className="text-sm text-muted leading-relaxed mb-3">
+                  <p className="text-base text-text leading-relaxed mb-3">
                     {exp.description}
                   </p>
                 )}
@@ -52,15 +55,18 @@ export default function ExperienceTimeline() {
                   {exp.achievements.map((ach, aIdx) => (
                     <li
                       key={aIdx}
-                      className="flex items-start gap-2.5 text-sm text-text leading-relaxed"
+                      className="flex items-start gap-3 text-base text-text leading-relaxed"
                     >
-                      <span className="w-1.5 h-1.5 bg-muted mt-2 shrink-0" aria-hidden="true" />
+                      <span
+                        className="w-3 h-[2px] bg-accent mt-[12px] shrink-0"
+                        aria-hidden="true"
+                      />
                       <span>{ach}</span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="font-mono text-xs text-muted">
+                <p className="font-mono text-xs md:text-sm tracking-wide text-muted">
                   {exp.techStack.join(", ")}
                 </p>
               </div>
@@ -68,12 +74,12 @@ export default function ExperienceTimeline() {
           ))}
 
           {/* Education Row */}
-          <div className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
-            <div className="md:col-span-4 font-mono text-xs sm:text-sm text-muted">
+          <div className="py-6 last:pb-0 grid grid-cols-1 md:grid-cols-4 gap-3 md:gap-8">
+            <div className="md:col-span-1 font-mono text-xs md:text-sm tracking-wide text-muted">
               Education · BSc IT Degree
             </div>
 
-            <div className="md:col-span-8">
+            <div className="md:col-span-3">
               <h3 className="text-lg font-semibold tracking-tight text-text">
                 {PORTFOLIO_DATA.education.degree}
               </h3>
@@ -82,7 +88,7 @@ export default function ExperienceTimeline() {
                 {PORTFOLIO_DATA.education.period ? ` · ${PORTFOLIO_DATA.education.period}` : ""}
               </p>
               {PORTFOLIO_DATA.education.description && (
-                <p className="text-sm text-muted leading-relaxed">
+                <p className="text-base text-text leading-relaxed">
                   {PORTFOLIO_DATA.education.description}
                 </p>
               )}
@@ -92,20 +98,25 @@ export default function ExperienceTimeline() {
 
         {/* Licenses & Certifications */}
         {PORTFOLIO_DATA.certifications && PORTFOLIO_DATA.certifications.length > 0 && (
-          <div className="mt-16">
-            <h3 className="text-2xl md:text-3xl font-semibold text-text tracking-tight mb-8">
+          <div className="mt-16 md:mt-20">
+            <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
+              05 / Credentials
+            </p>
+            <h3 className="border-t-2 border-text pt-6 text-3xl md:text-5xl font-semibold text-text tracking-tight leading-[1.05] mb-10">
               Licenses &amp; Certifications
             </h3>
 
-            <div className="divide-y divide-border border-y border-border">
+            <div className="divide-y divide-border">
               {PORTFOLIO_DATA.certifications.map((cert) => (
                 <div
                   key={cert.id}
-                  className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6"
+                  className="py-6 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6"
                 >
                   <div className="min-w-0">
-                    <div className="font-medium text-text">{cert.title}</div>
-                    <div className="font-mono text-sm text-muted mt-0.5">
+                    <div className="text-lg font-semibold tracking-tight text-text">
+                      {cert.title}
+                    </div>
+                    <div className="font-mono text-xs md:text-sm tracking-wide text-muted mt-0.5">
                       {cert.issuer}
                       {cert.issueDate ? ` · ${cert.issueDate}` : ""}
                     </div>
@@ -121,7 +132,7 @@ export default function ExperienceTimeline() {
                           issuer: cert.issuer,
                         })
                       }
-                      className="font-mono text-sm text-text underline underline-offset-4 hover:text-accent transition-colors duration-150 shrink-0 w-fit cursor-pointer focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
+                      className="font-mono text-xs md:text-sm tracking-wide text-text underline underline-offset-4 hover:text-accent transition-colors duration-150 shrink-0 w-fit cursor-pointer focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
                     >
                       View ↗
                     </button>
@@ -130,7 +141,7 @@ export default function ExperienceTimeline() {
                       href={cert.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-mono text-sm text-text underline underline-offset-4 hover:text-accent transition-colors duration-150 shrink-0 w-fit focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
+                      className="font-mono text-xs md:text-sm tracking-wide text-text underline underline-offset-4 hover:text-accent transition-colors duration-150 shrink-0 w-fit focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-md"
                     >
                       View ↗
                     </a>

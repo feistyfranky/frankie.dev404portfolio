@@ -20,35 +20,33 @@ const PRINCIPLES = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="py-20 md:py-28 border-t border-border bg-bg">
+    <section id="about" className="py-16 md:py-24 border-t border-border bg-bg">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-left">
-        <h2 className="text-2xl md:text-3xl font-semibold text-text tracking-tight mb-10">
+        <p className="font-mono text-xs uppercase tracking-widest text-muted mb-3">
+          02 / About
+        </p>
+        <h2 className="border-t-2 border-text pt-6 text-3xl md:text-5xl font-semibold text-text tracking-tight leading-[1.05] mb-10">
           About
         </h2>
 
-        <div className="p-6 sm:p-8 rounded-md border border-border bg-surface mb-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm sm:text-base text-text leading-relaxed">
-            <p>{PORTFOLIO_DATA.developer.aboutParagraphs[0]}</p>
-            <p>{PORTFOLIO_DATA.developer.aboutParagraphs[1]}</p>
-          </div>
+        <div className="max-w-3xl mb-12 space-y-5">
+          <p className="text-xl md:text-2xl leading-snug text-text font-normal">
+            {PORTFOLIO_DATA.developer.aboutParagraphs[0]}
+          </p>
+          <p className="text-base leading-relaxed text-text">
+            {PORTFOLIO_DATA.developer.aboutParagraphs[1]}
+          </p>
         </div>
 
-        <div className="divide-y divide-border border-y border-border">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-border">
           {PRINCIPLES.map((item) => (
-            <div
-              key={item.title}
-              className="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8"
-            >
-              <div className="md:col-span-4">
-                <h3 className="text-base font-semibold tracking-tight text-text">
-                  {item.title}
-                </h3>
-              </div>
-              <div className="md:col-span-8">
-                <p className="text-sm sm:text-base text-muted leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
+            <div key={item.title}>
+              <h3 className="text-lg font-semibold tracking-tight text-text mb-2">
+                {item.title}
+              </h3>
+              <p className="text-sm text-text leading-relaxed">
+                {item.description}
+              </p>
             </div>
           ))}
         </div>
