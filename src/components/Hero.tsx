@@ -34,12 +34,12 @@ export default function Hero() {
             <span>{PORTFOLIO_DATA.developer.statusText}</span>
           </div>
 
-          <h1 className="text-[32px] sm:text-4xl md:text-[54px] font-semibold tracking-tight leading-[1.08] md:leading-[1.05] text-ink mb-5 sm:mb-6 max-w-[16ch]">
+          <h1 className="text-[32px] sm:text-4xl md:text-[54px] font-semibold tracking-tight leading-[1.08] md:leading-[1.05] text-ink mb-5 sm:mb-6 max-w-[20ch]">
             {hero.headlinePrefix}{" "}
             <span className="text-accent font-medium">
               {hero.headlineAccent}
-            </span>{" "}
-            {hero.headlineSuffix}
+            </span>
+            {hero.headlineSuffix ? ` ${hero.headlineSuffix}` : ""}
           </h1>
 
           <p className="text-[15px] sm:text-base md:text-lg max-w-xl text-ink/90 mb-7 sm:mb-8 font-normal leading-relaxed">

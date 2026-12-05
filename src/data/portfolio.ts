@@ -50,11 +50,11 @@ export const PORTFOLIO_DATA = {
     email: "frankie.dev404@gmail.com",
     tagline: "I build fast, reliable, and user-friendly digital products that help businesses grow.",
     hero: {
-      headlinePrefix: "I build fast, reliable web apps for",
-      headlineAccent: "growing",
-      headlineSuffix: "businesses.",
+      headlinePrefix: "I build clean, thoughtful products for",
+      headlineAccent: "web and mobile.",
+      headlineSuffix: "",
       subtitle:
-        "Full-stack software engineer crafting responsive e-commerce storefronts, CSR scholarship portals, and educational platforms with Next.js, React, and TypeScript.",
+        "Full-stack software engineer with a designer's eye, focused on building things that feel effortless to use.",
       currently: {
         focus: "Designing & shipping production web apps",
         stack: "Next.js, React, TypeScript, Tailwind CSS",
