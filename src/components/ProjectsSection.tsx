@@ -181,24 +181,8 @@ export default function ProjectsSection() {
                     </div>
                   </div>
 
-                  {/* Footer: Tags + Action Links */}
-                  <div>
-                    <div className="flex flex-wrap gap-1.5 mb-5 pt-3.5 border-t border-white/[0.07]">
-                      {project.tags.slice(0, 4).map((tag, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="text-[11px] px-3 py-1 rounded-full bg-white/[0.05] text-ink-muted font-mono"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                      {project.tags.length > 4 && (
-                        <span className="text-[11px] px-2.5 py-1 rounded-full bg-white/[0.05] text-ink-muted/80 font-mono">
-                          +{project.tags.length - 4}
-                        </span>
-                      )}
-                    </div>
-
+                  {/* Footer: Action Links */}
+                  <div className="pt-4 border-t border-white/[0.07]">
                     <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
                       {project.links.demo && (
                         <a
