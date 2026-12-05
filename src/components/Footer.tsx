@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Brand */}
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-surface border border-white/10 flex items-center justify-center font-mono font-bold text-xs text-accent">
+            <div className="w-8 h-8 rounded-xl bg-surface border border-sky-400/20 flex items-center justify-center font-mono font-bold text-xs text-sky-300">
               FK
             </div>
             <div>

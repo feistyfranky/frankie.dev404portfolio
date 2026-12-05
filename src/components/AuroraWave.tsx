@@ -6,31 +6,34 @@ export default function AuroraWave() {
       className="absolute inset-0 w-full h-full pointer-events-none select-none overflow-hidden z-0"
       aria-hidden="true"
     >
+      {/* Subtle overhead atmospheric glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(56,189,248,0.13),rgba(129,140,248,0.06)_45%,transparent_75%)]" />
+
       <svg
-        className="absolute left-1/2 -translate-x-1/2 sm:static sm:translate-x-0 w-[950px] sm:w-full h-full sm:min-w-[1000px] opacity-85 sm:opacity-90"
+        className="aurora-breathe absolute left-1/2 -translate-x-1/2 sm:static sm:translate-x-0 w-[950px] sm:w-full h-full sm:min-w-[1000px] opacity-85 sm:opacity-90"
         viewBox="0 0 1440 650"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
       >
         <defs>
-          {/* Main Gradient fading in/out at screen edges (Electric Sky) */}
+          {/* Main Gradient fading in/out at screen edges (Sky -> Ice Cyan -> Indigo) */}
           <linearGradient id="aurora-grad-main" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#38BDF8" stopOpacity="0" />
             <stop offset="12%" stopColor="#38BDF8" stopOpacity="0.35" />
-            <stop offset="42%" stopColor="#38BDF8" stopOpacity="0.9" />
-            <stop offset="68%" stopColor="#7DD3FC" stopOpacity="0.85" />
-            <stop offset="88%" stopColor="#38BDF8" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+            <stop offset="42%" stopColor="#7DD3FC" stopOpacity="0.9" />
+            <stop offset="68%" stopColor="#22D3EE" stopOpacity="0.82" />
+            <stop offset="88%" stopColor="#818CF8" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#818CF8" stopOpacity="0" />
           </linearGradient>
 
-          {/* Secondary Gradient (Crisp Mint harmonic echo) */}
+          {/* Secondary Gradient (Indigo harmonic echo) */}
           <linearGradient id="aurora-grad-echo" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#34D399" stopOpacity="0" />
-            <stop offset="20%" stopColor="#34D399" stopOpacity="0.22" />
-            <stop offset="50%" stopColor="#34D399" stopOpacity="0.52" />
-            <stop offset="82%" stopColor="#34D399" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#34D399" stopOpacity="0" />
+            <stop offset="0%" stopColor="#818CF8" stopOpacity="0" />
+            <stop offset="20%" stopColor="#818CF8" stopOpacity="0.22" />
+            <stop offset="50%" stopColor="#38BDF8" stopOpacity="0.52" />
+            <stop offset="82%" stopColor="#818CF8" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#818CF8" stopOpacity="0" />
           </linearGradient>
 
           {/* Diffuse Wide Ambient Glow */}

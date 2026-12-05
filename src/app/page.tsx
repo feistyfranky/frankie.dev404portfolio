@@ -6,10 +6,12 @@ import ProjectsSection from "@/components/ProjectsSection";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import MotionProvider from "@/components/MotionProvider";
 
 export default function Home() {
   return (
-    <div className="relative min-h-dvh overflow-x-clip bg-canvas text-ink selection:bg-accent selection:text-canvas">
+    <MotionProvider>
+      <div className="relative min-h-dvh overflow-x-clip bg-canvas text-ink selection:bg-accent selection:text-canvas">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2.5 focus:rounded-full focus:bg-accent focus:text-canvas focus:text-xs focus:font-semibold"
@@ -42,6 +44,7 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
-    </div>
+      </div>
+    </MotionProvider>
   );
 }

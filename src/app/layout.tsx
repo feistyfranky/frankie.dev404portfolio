@@ -22,7 +22,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#070A0F",
+  themeColor: "#07090F",
   colorScheme: "dark",
 };
 

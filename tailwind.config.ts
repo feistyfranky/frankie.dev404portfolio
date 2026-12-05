@@ -12,19 +12,19 @@ const config: Config = {
       colors: {
         accent: "var(--accent)",
         nightBlack: {
-          DEFAULT: "#070A0F",
-          surface: "#0E141F",
-          border: "#1E293B",
+          DEFAULT: "#07090F",
+          surface: "#0D121C",
+          border: "#1B2331",
         },
         iceWhite: {
-          DEFAULT: "#F8FAFC",
+          DEFAULT: "#F4F7FB",
           light: "#FFFFFF",
           muted: "#94A3B8",
         },
         auroraGreen: {
           DEFAULT: "#38BDF8",
           hover: "#7DD3FC",
-          glow: "#34D399",
+          glow: "#818CF8",
         },
       },
       fontFamily: {

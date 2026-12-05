@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Send, Copy, Check, MapPin, Clock, ExternalLink } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 import { copyToClipboard } from "@/lib/clipboard";
@@ -136,13 +137,23 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-20 md:py-24 border-t border-white/[0.06] bg-surface/35 relative">
+    <section id="contact" className="py-14 sm:py-20 md:py-24 border-t border-white/[0.06] bg-band relative overflow-hidden">
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-[radial-gradient(ellipse_60%_100%_at_50%_100%,rgba(56,189,248,0.06),transparent)]"
+        aria-hidden="true"
+      />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: Direct Info */}
-          <div className="lg:col-span-5 space-y-5 sm:space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 space-y-5 sm:space-y-6"
+          >
             <div>
-              <span className="text-xs font-semibold text-accent uppercase tracking-wider block mb-2 font-mono">
+              <span className="text-xs font-semibold text-sky-300 uppercase tracking-wider block mb-2 font-mono">
                 Get In Touch
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-ink tracking-tight">
@@ -154,21 +165,25 @@ export default function ContactSection() {
             </div>
 
             {/* Email Copy Card */}
-            <div className="p-5 sm:p-6 rounded-2xl border border-white/[0.08] bg-surface/85 hover:border-white/[0.16] transition-colors">
+            <div className="p-5 sm:p-6 rounded-2xl border border-white/[0.08] bg-surface/90 hover:bg-surface-elevated/90 hover:border-sky-400/30 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-all duration-300">
               <span className="text-xs text-ink-muted uppercase tracking-wider block mb-1.5 font-mono">
                 Direct Email
               </span>
               <div className="flex items-center justify-between gap-3">
                 <a
                   href={`mailto:${PORTFOLIO_DATA.developer.email}`}
-                  className="text-sm sm:text-base text-ink font-medium truncate hover:text-accent transition-colors min-w-0"
+                  className="text-sm sm:text-base text-ink font-medium truncate hover:text-sky-300 transition-colors min-w-0"
                 >
                   {PORTFOLIO_DATA.developer.email}
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="flex-shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-full text-xs font-medium text-accent bg-accent/10 hover:bg-accent hover:text-canvas active:bg-accent active:text-canvas border border-accent/35 transition-colors cursor-pointer"
+                  className={`flex-shrink-0 inline-flex items-center justify-center gap-1.5 min-h-[40px] sm:min-h-[34px] px-4 py-2 sm:py-1.5 rounded-full text-xs font-medium border active:scale-95 transition-all duration-200 cursor-pointer ${
+                    copied
+                      ? "text-mint bg-mint/10 border-mint/40"
+                      : "text-sky-300 bg-sky-400/10 hover:bg-sky-400/20 hover:border-sky-300 border-sky-400/30"
+                  }`}
                 >
                   {copied ? (
                     <>
@@ -186,9 +201,9 @@ export default function ContactSection() {
             </div>
 
             {/* Quick Details */}
-            <div className="rounded-2xl bg-surface/85 border border-white/[0.08] divide-y divide-white/[0.07]">
+            <div className="rounded-2xl bg-surface/90 border border-white/[0.08] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] divide-y divide-white/[0.07]">
               <div className="flex items-center gap-3.5 p-4 sm:p-5">
-                <div className="w-9 h-9 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-300 flex-shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -198,7 +213,7 @@ export default function ContactSection() {
               </div>
 
               <div className="flex items-center gap-3.5 p-4 sm:p-5">
-                <div className="w-9 h-9 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent flex-shrink-0">
+                <div className="w-9 h-9 rounded-full bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-300 flex-shrink-0">
                   <Clock className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -215,70 +230,93 @@ export default function ContactSection() {
               </span>
               <SocialLinks size="md" includeEmail={false} />
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Clean Form */}
-          <div className="lg:col-span-7">
-            <div className="p-5 sm:p-7 lg:p-8 rounded-2xl border border-white/[0.08] bg-surface/85">
-              {deliveryResult ? (
-                <div className="text-center py-8 sm:py-10 space-y-4">
-                  <div className="w-12 h-12 rounded-full bg-mint/10 border border-mint/30 text-mint mx-auto flex items-center justify-center">
-                    <Check className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xl font-bold text-ink">
-                    {deliveryResult.mode === "email"
-                      ? "Message Sent!"
-                      : "Draft Ready in Your Email App"}
-                  </h3>
-                  <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
-                    {deliveryResult.mode === "email"
-                      ? "Your message has been delivered. I'll get back to you within 24 hours."
-                      : `If your mail app didn't open automatically, tap below to send directly to ${PORTFOLIO_DATA.developer.email} or copy your message.`}
-                  </p>
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7"
+          >
+            <div className="p-5 sm:p-7 lg:p-8 rounded-2xl border border-white/[0.08] hover:border-white/[0.14] bg-surface/90 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] transition-colors duration-300">
+              <AnimatePresence mode="wait">
+                {deliveryResult ? (
+                  <motion.div
+                    key="contact-success"
+                    initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="text-center py-8 sm:py-10 space-y-4"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-mint/10 border border-mint/30 text-mint mx-auto flex items-center justify-center">
+                      <Check className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl font-bold text-ink">
+                      {deliveryResult.mode === "email"
+                        ? "Message Sent!"
+                        : "Draft Ready in Your Email App"}
+                    </h3>
+                    <p className="text-sm text-ink-muted max-w-md mx-auto leading-relaxed">
+                      {deliveryResult.mode === "email"
+                        ? "Your message has been delivered. I'll get back to you within 24 hours."
+                        : `If your mail app didn't open automatically, tap below to send directly to ${PORTFOLIO_DATA.developer.email} or copy your message.`}
+                    </p>
 
-                  {deliveryResult.mode === "mailto" && (
-                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                      {deliveryResult.mailtoUrl && (
-                        <a
-                          href={deliveryResult.mailtoUrl}
-                          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-semibold bg-mint hover:bg-mint-hover text-canvas transition-colors"
+                    {deliveryResult.mode === "mailto" && (
+                      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                        {deliveryResult.mailtoUrl && (
+                          <a
+                            href={deliveryResult.mailtoUrl}
+                            className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-semibold bg-ink hover:bg-white text-canvas shadow-[0_1px_14px_rgba(244,247,251,0.12)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200"
+                          >
+                            <span>Open Email App</span>
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          onClick={handleCopyDraft}
+                          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-medium text-ink bg-white/[0.04] hover:bg-white/[0.08] border border-white/12 hover:border-sky-400/50 active:scale-[0.98] transition-all duration-200 cursor-pointer"
                         >
-                          <span>Open Email App</span>
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      )}
+                          {messageCopied ? (
+                            <>
+                              <Check className="w-3.5 h-3.5 text-mint" />
+                              <span>Message Copied!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3.5 h-3.5" />
+                              <span>Copy Message</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    )}
+
+                    <div className="pt-2">
                       <button
                         type="button"
-                        onClick={handleCopyDraft}
-                        className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-medium text-ink bg-white/[0.04] hover:bg-white/[0.08] border border-white/12 hover:border-accent/60 transition-colors cursor-pointer"
+                        onClick={() => setDeliveryResult(null)}
+                        className="inline-flex items-center justify-center min-h-[44px] px-4 text-xs sm:text-[13px] font-medium text-sky-300 hover:text-sky-200 transition-colors cursor-pointer"
                       >
-                        {messageCopied ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 text-mint" />
-                            <span>Message Copied!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="w-3.5 h-3.5" />
-                            <span>Copy Message</span>
-                          </>
-                        )}
+                        Send another message
                       </button>
                     </div>
-                  )}
-
-                  <div className="pt-2">
-                    <button
-                      type="button"
-                      onClick={() => setDeliveryResult(null)}
-                      className="inline-flex items-center justify-center min-h-[44px] px-4 text-xs sm:text-[13px] font-medium text-accent hover:underline cursor-pointer"
-                    >
-                      Send another message
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="contact-form"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="space-y-4"
+                  >
                   {submitError && (
                     <div
                       role="alert"
@@ -291,7 +329,7 @@ export default function ContactSection() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="contact-name" className="block text-xs font-mono text-ink mb-1.5">
-                        Your Name <span className="text-accent">*</span>
+                        Your Name <span className="text-sky-300">*</span>
                       </label>
                       <input
                         id="contact-name"
@@ -306,8 +344,8 @@ export default function ContactSection() {
                         onChange={(e) => handleFieldChange("name", e.target.value)}
                         placeholder="John Smith"
                         className={`w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-nested/90 border ${
-                          fieldErrors.name ? "border-red-400/70" : "border-white/12"
-                        } focus:border-accent text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-colors`}
+                          fieldErrors.name ? "border-red-400/70" : "border-white/12 hover:border-white/20"
+                        } focus:border-sky-400/65 focus:ring-2 focus:ring-sky-400/15 text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-all duration-200`}
                       />
                       {fieldErrors.name && (
                         <p id="contact-name-error" role="alert" className="mt-1.5 text-xs text-red-300">
@@ -318,7 +356,7 @@ export default function ContactSection() {
 
                     <div>
                       <label htmlFor="contact-email" className="block text-xs font-mono text-ink mb-1.5">
-                        Email Address <span className="text-accent">*</span>
+                        Email Address <span className="text-sky-300">*</span>
                       </label>
                       <input
                         id="contact-email"
@@ -336,8 +374,8 @@ export default function ContactSection() {
                         onChange={(e) => handleFieldChange("email", e.target.value)}
                         placeholder="john@example.com"
                         className={`w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-nested/90 border ${
-                          fieldErrors.email ? "border-red-400/70" : "border-white/12"
-                        } focus:border-accent text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-colors`}
+                          fieldErrors.email ? "border-red-400/70" : "border-white/12 hover:border-white/20"
+                        } focus:border-sky-400/65 focus:ring-2 focus:ring-sky-400/15 text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-all duration-200`}
                       />
                       {fieldErrors.email && (
                         <p id="contact-email-error" role="alert" className="mt-1.5 text-xs text-red-300">
@@ -359,13 +397,13 @@ export default function ContactSection() {
                       value={formState.subject}
                       onChange={(e) => handleFieldChange("subject", e.target.value)}
                       placeholder="e.g. Website Redesign / Full-Time Role"
-                      className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-nested/90 border border-white/12 focus:border-accent text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-colors"
+                      className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-surface-nested/90 border border-white/12 hover:border-white/20 focus:border-sky-400/65 focus:ring-2 focus:ring-sky-400/15 text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-all duration-200"
                     />
                   </div>
 
                   <div>
                     <label htmlFor="contact-message" className="block text-xs font-mono text-ink mb-1.5">
-                      Message <span className="text-accent">*</span>
+                      Message <span className="text-sky-300">*</span>
                     </label>
                     <textarea
                       id="contact-message"
@@ -379,8 +417,8 @@ export default function ContactSection() {
                       onChange={(e) => handleFieldChange("message", e.target.value)}
                       placeholder="Tell me a bit about what you need or what you are looking for..."
                       className={`w-full px-4 py-3 rounded-xl bg-surface-nested/90 border ${
-                        fieldErrors.message ? "border-red-400/70" : "border-white/12"
-                      } focus:border-accent text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-colors resize-y min-h-[120px]`}
+                        fieldErrors.message ? "border-red-400/70" : "border-white/12 hover:border-white/20"
+                      } focus:border-sky-400/65 focus:ring-2 focus:ring-sky-400/15 text-ink text-base sm:text-sm placeholder:text-ink-muted outline-none transition-all duration-200 resize-y min-h-[120px]`}
                     />
                     {fieldErrors.message && (
                       <p id="contact-message-error" role="alert" className="mt-1.5 text-xs text-red-300">
@@ -392,21 +430,22 @@ export default function ContactSection() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full text-sm font-semibold text-canvas bg-mint hover:bg-mint-hover active:opacity-90 transition-colors disabled:opacity-60 cursor-pointer"
+                    className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full text-sm font-semibold text-canvas bg-ink hover:bg-white shadow-[0_1px_16px_rgba(244,247,251,0.12)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 disabled:opacity-60 disabled:translate-y-0 cursor-pointer group/send"
                   >
                     {loading ? (
                       <span>Sending...</span>
                     ) : (
                       <>
                         <span>Send Message</span>
-                        <Send className="w-4 h-4 text-canvas" />
+                        <Send className="w-4 h-4 text-canvas transition-transform duration-200 group-hover/send:translate-x-0.5 group-hover/send:-translate-y-0.5" />
                       </>
                     )}
                   </button>
-                </form>
-              )}
+                </motion.form>
+                )}
+              </AnimatePresence>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

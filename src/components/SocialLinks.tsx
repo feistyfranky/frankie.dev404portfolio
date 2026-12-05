@@ -81,8 +81,8 @@ export default function SocialLinks({
 
   const buttonClass =
     size === "md"
-      ? "min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-full bg-white/[0.04] border border-white/[0.08] text-ink hover:text-accent hover:border-accent/50 hover:bg-white/[0.07] active:border-accent transition-all focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
-      : "w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-white/[0.08] bg-white/[0.04] inline-flex items-center justify-center text-ink-muted hover:text-accent hover:border-accent/50 hover:bg-white/[0.07] active:border-accent transition-colors duration-150 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent";
+      ? "min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-3 rounded-full bg-white/[0.04] border border-white/[0.08] text-ink hover:text-sky-300 hover:border-sky-400/45 hover:bg-white/[0.08] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+      : "w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-white/[0.08] bg-white/[0.04] inline-flex items-center justify-center text-ink-muted hover:text-sky-300 hover:border-sky-400/45 hover:bg-white/[0.08] hover:-translate-y-0.5 active:scale-95 transition-all duration-200 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent";
 
   const iconClass = size === "md" ? "w-5 h-5" : "w-4 h-4";
 

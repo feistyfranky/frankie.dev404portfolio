@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Layout, Server, Rocket } from "lucide-react";
 import { PORTFOLIO_DATA } from "@/data/portfolio";
 
@@ -7,7 +8,7 @@ export default function ServicesSection() {
   const serviceIcons = [Layout, Server, Rocket];
 
   return (
-    <section id="services" className="py-14 sm:py-20 md:py-24 border-t border-white/[0.06] bg-surface/35 relative">
+    <section id="services" className="py-14 sm:py-20 md:py-24 border-t border-white/[0.06] bg-band relative overflow-hidden">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
@@ -28,16 +29,20 @@ export default function ServicesSection() {
             const Icon = serviceIcons[idx] || Layout;
 
             return (
-              <div
+              <motion.div
                 key={idx}
-                className="p-5 sm:p-7 rounded-2xl border border-white/[0.08] bg-surface/85 hover:border-white/[0.16] transition-colors flex flex-col justify-between"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                className="p-5 sm:p-7 rounded-2xl border border-white/[0.08] bg-surface/90 hover:bg-surface-elevated/90 hover:border-sky-400/30 hover:-translate-y-1 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)] hover:shadow-[0_18px_36px_-15px_rgba(2,6,23,0.7)] transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent mb-4 sm:mb-5">
+                  <div className="w-10 h-10 rounded-full bg-sky-400/10 border border-sky-400/20 flex items-center justify-center text-sky-300 group-hover:bg-sky-400/15 group-hover:border-sky-400/35 transition-colors duration-300 mb-4 sm:mb-5">
                     <Icon className="w-5 h-5" />
                   </div>
 
-                  <h3 className="text-lg font-semibold text-ink mb-2 sm:mb-2.5">
+                  <h3 className="text-lg font-semibold text-ink group-hover:text-sky-300 transition-colors duration-200 mb-2 sm:mb-2.5">
                     {service.title}
                   </h3>
 
@@ -54,14 +59,14 @@ export default function ServicesSection() {
                     {service.skills.map((skill, sIdx) => (
                       <span
                         key={sIdx}
-                        className="text-[11px] px-3 py-1 rounded-full bg-white/[0.05] text-ink/90 font-mono transition-colors hover:bg-white/[0.08]"
+                        className="text-[11px] px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.06] text-ink/90 font-mono transition-colors hover:bg-white/[0.09] hover:border-sky-400/30"
                       >
                         {skill}
                       </span>
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
