@@ -228,7 +228,7 @@ export default function ContactSection() {
               <span className="text-xs text-ink-muted uppercase tracking-wider block mb-3 font-mono">
                 Connect On
               </span>
-              <SocialLinks size="md" includeEmail={false} />
+              <SocialLinks size="md" />
             </div>
           </motion.div>
 
