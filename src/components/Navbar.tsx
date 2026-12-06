@@ -110,13 +110,10 @@ export default function Navbar() {
           <a
             href="#"
             onClick={() => setMobileMenuOpen(false)}
-            className="group flex items-center gap-3 min-w-0 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
+            className="group flex items-center min-w-0 focus-visible:outline-none focus-visible:outline-1 focus-visible:outline-accent"
           >
-            <div className="w-9 h-9 sm:w-8 sm:h-8 shrink-0 rounded-xl bg-surface/90 border border-white/10 flex items-center justify-center font-mono font-bold text-xs text-ink group-hover:border-accent/60 group-hover:text-accent transition-all duration-200">
-              FK
-            </div>
             <div className="min-w-0">
-              <span className="font-semibold text-sm tracking-tight text-ink block leading-tight truncate">
+              <span className="font-semibold text-sm tracking-tight text-ink group-hover:text-sky-300 transition-colors block leading-tight truncate">
                 {PORTFOLIO_DATA.developer.name}
               </span>
               <span className="text-[11px] text-ink-muted block font-mono font-normal truncate">

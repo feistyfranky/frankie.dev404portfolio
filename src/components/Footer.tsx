@@ -18,18 +18,13 @@ export default function Footer() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Brand */}
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-surface border border-sky-400/20 flex items-center justify-center font-mono font-bold text-xs text-sky-300">
-              FK
-            </div>
-            <div>
-              <span className="text-sm font-semibold text-ink block">
-                {PORTFOLIO_DATA.developer.name}
-              </span>
-              <p className="text-[11px] font-mono text-ink-muted">
-                {PORTFOLIO_DATA.developer.role}
-              </p>
-            </div>
+          <div className="text-center sm:text-left">
+            <span className="text-sm font-semibold text-ink block">
+              {PORTFOLIO_DATA.developer.name}
+            </span>
+            <p className="text-[11px] font-mono text-ink-muted">
+              {PORTFOLIO_DATA.developer.role}
+            </p>
           </div>
 
           {/* Socials & Contact Links */}
